@@ -11,3 +11,7 @@ cfg = {"text_mode": best.text_setting, "C": float(best.value),
        "n_features": int(best.n_features)}
 json.dump(cfg, open("softmax/results/softmax_best_config.json", "w"), indent=1)
 print(cfg)
+
+for r in s.sort_values(["text_setting", "value"]).itertuples():
+    print(f"{r.text_setting:15s} C={r.value:<7g} F1={r.macro_f1_mean:.4f}±{r.macro_f1_std:.4f} "
+          f"acc={r.accuracy_mean:.4f}±{r.accuracy_std:.4f}")
