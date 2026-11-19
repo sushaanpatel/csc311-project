@@ -1,0 +1,6 @@
+python 3.14.7
+sklearn 1.9.1
+numpy 2.5.5
+pandas 3.1.1
+split/fold seed 311
+LogisticRegression random_state 311 (lbfgs is deterministic)
