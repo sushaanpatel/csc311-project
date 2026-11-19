@@ -1,0 +1,2 @@
+model,text_setting,hyperparameter,value,macro_f1_mean,macro_f1_std,accuracy_mean,accuracy_std,n_features
+softmax,unigram,C,1.0,0.9044709444023955,0.018096384491246703,0.9044308943089432,0.017975111501333144,632

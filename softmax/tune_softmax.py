@@ -52,7 +52,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--grid", type=float, nargs="+", default=DEFAULT_GRID)
     ap.add_argument("--text-modes", nargs="+", default=["unigram", "unigram+bigram"])
-    ap.add_argument("--out", default="results/")
+    ap.add_argument("--out", default="softmax/results/")
     ap.add_argument("--smoke", action="store_true", help="one candidate: C=1, unigram")
     a = ap.parse_args()
     if a.smoke:

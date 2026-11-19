@@ -5,7 +5,7 @@ import os
 import numpy as np
 
 from preprocess import Preprocessor
-from tune_softmax import fit_checked, load_df
+from softmax.tune_softmax import fit_checked, load_df
 
 
 def fit_and_export(ids, config, out):
@@ -19,6 +19,6 @@ def fit_and_export(ids, config, out):
 
 
 if __name__ == "__main__":
-    cfg = json.load(open("results/softmax_best_config.json"))
+    cfg = json.load(open("softmax/results/softmax_best_config.json"))
     ids = [i for v in json.load(open("folds.json")).values() for i in v]
-    fit_and_export(ids, cfg, "artifacts/softmax_params.npz")
+    fit_and_export(ids, cfg, "softmax/artifacts/softmax_params.npz")

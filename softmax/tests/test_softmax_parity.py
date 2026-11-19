@@ -5,13 +5,13 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from preprocess import TEXT_FIELDS  # noqa: E402
-from softmax_np import predict_np, predict_proba_np  # noqa: E402
-from tune_softmax import fit_checked, load_df, make_model  # noqa: E402,F401
+from softmax.softmax_np import predict_np, predict_proba_np  # noqa: E402
+from softmax.tune_softmax import fit_checked, load_df, make_model  # noqa: E402,F401
 from preprocess import Preprocessor  # noqa: E402
 
-CFG = ("results/softmax_best_config.json")
+CFG = ("softmax/results/softmax_best_config.json")
 
 
 def test_parity():

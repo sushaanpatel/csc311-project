@@ -1,0 +1,1084 @@
+{
+ "n_rows_all": 870,
+ "n_resp_all": 290,
+ "split": {
+  "seed": 311,
+  "train": 202,
+  "val": 44,
+  "test": 44,
+  "train_rows": 606,
+  "val_rows": 132,
+  "test_rows": 132
+ },
+ "class_counts": {
+  "Baseball": 202,
+  "Basketball": 202,
+  "Soccer": 202
+ },
+ "baseline_acc": 0.3333333333333333,
+ "rows_per_resp": [
+  3
+ ],
+ "dup_rows_excl_id": 0,
+ "dup_rows_same_id_label": 0,
+ "ease": {
+  "nan": 0,
+  "min": 0.0,
+  "max": 10.0,
+  "out_of_range": 0,
+  "n_unique": 12,
+  "median": 5.0
+ },
+ "likert_unparsed": {
+  "strategy": 0,
+  "injury": 0,
+  "individual": 0
+ },
+ "straightliners": 3,
+ "numeric": {
+  "ease": {
+   "per_class": {
+    "Baseball": [
+     4.017326732673268,
+     2.046948166951787
+    ],
+    "Basketball": [
+     6.02970297029703,
+     2.1205248836033928
+    ],
+    "Soccer": [
+     6.158415841584159,
+     2.348843997527916
+    ]
+   },
+   "sd_pool": 2.1759052296221744,
+   "pair_d": {
+    "Baseball-Basketball": -0.9248455356546905,
+    "Baseball-Soccer": -0.9839992476522845,
+    "Basketball-Soccer": -0.05915371199759404
+   },
+   "best_pair": "Baseball-Soccer",
+   "best_d": -0.9839992476522845
+  },
+  "strategy_n": {
+   "per_class": {
+    "Baseball": [
+     3.485148514851485,
+     1.066111746694768
+    ],
+    "Basketball": [
+     3.881188118811881,
+     0.7953487762472734
+    ],
+    "Soccer": [
+     3.9306930693069306,
+     0.9224391820756225
+    ]
+   },
+   "sd_pool": 0.934535174466777,
+   "pair_d": {
+    "Baseball-Basketball": -0.4237824479815503,
+    "Baseball-Soccer": -0.4767552539792441,
+    "Basketball-Soccer": -0.05297280599769384
+   },
+   "best_pair": "Baseball-Soccer",
+   "best_d": -0.4767552539792441
+  },
+  "injury_n": {
+   "per_class": {
+    "Baseball": [
+     2.9455445544554455,
+     0.9884934768254252
+    ],
+    "Basketball": [
+     3.8316831683168315,
+     0.8817588362964823
+    ],
+    "Soccer": [
+     3.757425742574257,
+     0.9226661060289468
+    ]
+   },
+   "sd_pool": 0.9320105046489486,
+   "pair_d": {
+    "Baseball-Basketball": -0.9507817878030884,
+    "Baseball-Soccer": -0.8711073363112094,
+    "Basketball-Soccer": 0.079674451491879
+   },
+   "best_pair": "Baseball-Basketball",
+   "best_d": -0.9507817878030884
+  },
+  "individual_n": {
+   "per_class": {
+    "Baseball": [
+     3.727722772277228,
+     1.050999885149052
+    ],
+    "Basketball": [
+     3.618811881188119,
+     1.0548360907579897
+    ],
+    "Soccer": [
+     2.9207920792079207,
+     1.1034380312877443
+    ]
+   },
+   "sd_pool": 1.0700242093586936,
+   "pair_d": {
+    "Baseball-Basketball": 0.10178357661120907,
+    "Baseball-Soccer": 0.7541237721648668,
+    "Basketball-Soccer": 0.6523401955536577
+   },
+   "best_pair": "Baseball-Soccer",
+   "best_d": 0.7541237721648668
+  }
+ },
+ "neutral_share": {
+  "strategy": {
+   "Baseball": 0.30198019801980197,
+   "Basketball": 0.17326732673267325,
+   "Soccer": 0.10396039603960396
+  },
+  "injury": {
+   "Baseball": 0.36633663366336633,
+   "Basketball": 0.21782178217821782,
+   "Soccer": 0.15841584158415842
+  },
+  "individual": {
+   "Baseball": 0.17326732673267325,
+   "Basketball": 0.22277227722772278,
+   "Soccer": 0.2722772277227723
+  }
+ },
+ "likert_dist": {
+  "strategy": [
+   10,
+   62,
+   117,
+   288,
+   129
+  ],
+  "injury": [
+   12,
+   103,
+   150,
+   245,
+   96
+  ],
+  "individual": [
+   30,
+   115,
+   135,
+   221,
+   105
+  ]
+ },
+ "price_status": {
+  "single": 512,
+  "range": 34,
+  "zero": 15,
+  "ambiguous": 9,
+  "foreign": 2,
+  "qualitative": 30,
+  "blank": 4
+ },
+ "price": {
+  "n_parsed": 561,
+  "median": 100.0,
+  "p95": 600.0,
+  "p99": 1319.9999999999932,
+  "max": 5000.0,
+  "n_above_cap": 6,
+  "n_unusable": 45,
+  "skew_raw": 6.902392415789179,
+  "skew_log": -1.2423689292877158
+ },
+ "pay_n_unique": 242,
+ "multi": {
+  "options": {
+   "where": [
+    "Outdoor public space",
+    "School or university facility",
+    "Community recreation facility",
+    "Private sports facility",
+    "Indoor facility",
+    "At home or nearby",
+    "Others"
+   ],
+   "seasons": [
+    "Summer",
+    "Spring",
+    "Fall",
+    "Winter"
+   ],
+   "music": [
+    "Hip-hop or rap",
+    "Pop",
+    "Rock",
+    "Electronic or dance",
+    "No particular type",
+    "Latin",
+    "Country",
+    "Folk or traditional",
+    "Other",
+    "Classical or jazz"
+   ]
+  },
+  "n_options": {
+   "where": 7,
+   "seasons": 4,
+   "music": 10
+  },
+  "n_combinations": {
+   "where": 58,
+   "seasons": 13,
+   "music": 91
+  },
+  "prevalence": {
+   "where|Outdoor public space": {
+    "Baseball": 0.8712871287128713,
+    "Basketball": 0.8811881188118812,
+    "Soccer": 0.905940594059406,
+    "all": 0.8861386138613861
+   },
+   "where|School or university facility": {
+    "Baseball": 0.7574257425742574,
+    "Basketball": 0.9455445544554455,
+    "Soccer": 0.8811881188118812,
+    "all": 0.8613861386138614
+   },
+   "where|Community recreation facility": {
+    "Baseball": 0.5148514851485149,
+    "Basketball": 0.8811881188118812,
+    "Soccer": 0.7475247524752475,
+    "all": 0.7145214521452146
+   },
+   "where|Private sports facility": {
+    "Baseball": 0.5396039603960396,
+    "Basketball": 0.806930693069307,
+    "Soccer": 0.6732673267326733,
+    "all": 0.6732673267326733
+   },
+   "where|Indoor facility": {
+    "Baseball": 0.23267326732673269,
+    "Basketball": 0.9653465346534653,
+    "Soccer": 0.6336633663366337,
+    "all": 0.6105610561056105
+   },
+   "where|At home or nearby": {
+    "Baseball": 0.13366336633663367,
+    "Basketball": 0.6386138613861386,
+    "Soccer": 0.4603960396039604,
+    "all": 0.41089108910891087
+   },
+   "where|Others": {
+    "Baseball": 0.034653465346534656,
+    "Basketball": 0.07920792079207921,
+    "Soccer": 0.12376237623762376,
+    "all": 0.07920792079207921
+   },
+   "seasons|Summer": {
+    "Baseball": 0.9207920792079208,
+    "Basketball": 0.9257425742574258,
+    "Soccer": 0.8910891089108911,
+    "all": 0.9125412541254125
+   },
+   "seasons|Spring": {
+    "Baseball": 0.7722772277227723,
+    "Basketball": 0.8564356435643564,
+    "Soccer": 0.7029702970297029,
+    "all": 0.7772277227722773
+   },
+   "seasons|Fall": {
+    "Baseball": 0.7227722772277227,
+    "Basketball": 0.8861386138613861,
+    "Soccer": 0.693069306930693,
+    "all": 0.7673267326732673
+   },
+   "seasons|Winter": {
+    "Baseball": 0.07425742574257425,
+    "Basketball": 0.6089108910891089,
+    "Soccer": 0.0891089108910891,
+    "all": 0.25742574257425743
+   },
+   "music|Hip-hop or rap": {
+    "Baseball": 0.25742574257425743,
+    "Basketball": 0.8366336633663366,
+    "Soccer": 0.38613861386138615,
+    "all": 0.4933993399339934
+   },
+   "music|Pop": {
+    "Baseball": 0.3465346534653465,
+    "Basketball": 0.46534653465346537,
+    "Soccer": 0.3910891089108911,
+    "all": 0.400990099009901
+   },
+   "music|Rock": {
+    "Baseball": 0.24752475247524752,
+    "Basketball": 0.3069306930693069,
+    "Soccer": 0.23267326732673269,
+    "all": 0.2623762376237624
+   },
+   "music|Electronic or dance": {
+    "Baseball": 0.11386138613861387,
+    "Basketball": 0.21287128712871287,
+    "Soccer": 0.31683168316831684,
+    "all": 0.2145214521452145
+   },
+   "music|No particular type": {
+    "Baseball": 0.3069306930693069,
+    "Basketball": 0.09405940594059406,
+    "Soccer": 0.18811881188118812,
+    "all": 0.19636963696369636
+   },
+   "music|Latin": {
+    "Baseball": 0.054455445544554455,
+    "Basketball": 0.0049504950495049506,
+    "Soccer": 0.400990099009901,
+    "all": 0.15346534653465346
+   },
+   "music|Country": {
+    "Baseball": 0.30198019801980197,
+    "Basketball": 0.0297029702970297,
+    "Soccer": 0.04455445544554455,
+    "all": 0.1254125412541254
+   },
+   "music|Folk or traditional": {
+    "Baseball": 0.10891089108910891,
+    "Basketball": 0.01485148514851485,
+    "Soccer": 0.04950495049504951,
+    "all": 0.057755775577557754
+   },
+   "music|Other": {
+    "Baseball": 0.024752475247524754,
+    "Basketball": 0.034653465346534656,
+    "Soccer": 0.04950495049504951,
+    "all": 0.036303630363036306
+   },
+   "music|Classical or jazz": {
+    "Baseball": 0.07920792079207921,
+    "Basketball": 0.019801980198019802,
+    "Soccer": 0.0049504950495049506,
+    "all": 0.034653465346534656
+   }
+  }
+ },
+ "near_constant": {
+  "where|Outdoor public space": 0.8861386138613861,
+  "where|School or university facility": 0.8613861386138614,
+  "seasons|Summer": 0.9125412541254125,
+  "music|Other": 0.036303630363036306,
+  "music|Classical or jazz": 0.034653465346534656
+ },
+ "multi_top_gaps": [
+  {
+   "opt": "where|Indoor facility",
+   "Baseball": 0.23267326732673269,
+   "Basketball": 0.9653465346534653,
+   "Soccer": 0.6336633663366337
+  },
+  {
+   "opt": "music|Hip-hop or rap",
+   "Baseball": 0.25742574257425743,
+   "Basketball": 0.8366336633663366,
+   "Soccer": 0.38613861386138615
+  },
+  {
+   "opt": "seasons|Winter",
+   "Baseball": 0.07425742574257425,
+   "Basketball": 0.6089108910891089,
+   "Soccer": 0.0891089108910891
+  },
+  {
+   "opt": "where|At home or nearby",
+   "Baseball": 0.13366336633663367,
+   "Basketball": 0.6386138613861386,
+   "Soccer": 0.4603960396039604
+  },
+  {
+   "opt": "music|Latin",
+   "Baseball": 0.054455445544554455,
+   "Basketball": 0.0049504950495049506,
+   "Soccer": 0.400990099009901
+  },
+  {
+   "opt": "where|Community recreation facility",
+   "Baseball": 0.5148514851485149,
+   "Basketball": 0.8811881188118812,
+   "Soccer": 0.7475247524752475
+  }
+ ],
+ "text": {
+  "food": {
+   "blank": 12,
+   "missing": 22,
+   "n_unique": 446,
+   "mean_words": 4.7020547945205475
+  },
+  "colour": {
+   "blank": 5,
+   "missing": 9,
+   "n_unique": 143,
+   "mean_words": 1.7922948073701843
+  },
+  "song": {
+   "blank": 45,
+   "missing": 107,
+   "n_unique": 317,
+   "mean_words": 4.236472945891784
+  },
+  "feel": {
+   "blank": 0,
+   "missing": 0,
+   "n_unique": 347,
+   "mean_words": 4.100660066006601
+  }
+ },
+ "cues": {
+  "food": {
+   "Baseball": [
+    {
+     "word": "hot",
+     "Baseball": 0.44329896907216493,
+     "Basketball": 0.10526315789473684,
+     "Soccer": 0.135
+    },
+    {
+     "word": "dogs",
+     "Baseball": 0.31443298969072164,
+     "Basketball": 0.06842105263157895,
+     "Soccer": 0.085
+    },
+    {
+     "word": "peanuts",
+     "Baseball": 0.12886597938144329,
+     "Basketball": 0.005263157894736842,
+     "Soccer": 0.005
+    },
+    {
+     "word": "hotdogs",
+     "Baseball": 0.14432989690721648,
+     "Basketball": 0.03684210526315789,
+     "Soccer": 0.05
+    }
+   ],
+   "Basketball": [
+    {
+     "word": "wings",
+     "Baseball": 0.015463917525773196,
+     "Basketball": 0.21578947368421053,
+     "Soccer": 0.075
+    },
+    {
+     "word": "nachos",
+     "Baseball": 0.07216494845360824,
+     "Basketball": 0.17894736842105263,
+     "Soccer": 0.085
+    },
+    {
+     "word": "chicken",
+     "Baseball": 0.04639175257731959,
+     "Basketball": 0.18421052631578946,
+     "Soccer": 0.105
+    },
+    {
+     "word": "pizza",
+     "Baseball": 0.04639175257731959,
+     "Basketball": 0.2,
+     "Soccer": 0.15
+    }
+   ],
+   "Soccer": [
+    {
+     "word": "beer",
+     "Baseball": 0.33505154639175255,
+     "Basketball": 0.16842105263157894,
+     "Soccer": 0.485
+    },
+    {
+     "word": "chips",
+     "Baseball": 0.07216494845360824,
+     "Basketball": 0.08947368421052632,
+     "Soccer": 0.205
+    },
+    {
+     "word": "and",
+     "Baseball": 0.30412371134020616,
+     "Basketball": 0.2736842105263158,
+     "Soccer": 0.37
+    },
+    {
+     "word": "food",
+     "Baseball": 0.015463917525773196,
+     "Basketball": 0.02631578947368421,
+     "Soccer": 0.075
+    }
+   ]
+  },
+  "colour": {
+   "Baseball": [
+    {
+     "word": "blue",
+     "Baseball": 0.5255102040816326,
+     "Basketball": 0.035,
+     "Soccer": 0.21890547263681592
+    },
+    {
+     "word": "white",
+     "Baseball": 0.29081632653061223,
+     "Basketball": 0.03,
+     "Soccer": 0.18407960199004975
+    },
+    {
+     "word": "brown",
+     "Baseball": 0.11734693877551021,
+     "Basketball": 0.115,
+     "Soccer": 0.009950248756218905
+    },
+    {
+     "word": "the",
+     "Baseball": 0.030612244897959183,
+     "Basketball": 0.03,
+     "Soccer": 0.029850746268656716
+    }
+   ],
+   "Basketball": [
+    {
+     "word": "orange",
+     "Baseball": 0.02040816326530612,
+     "Basketball": 0.525,
+     "Soccer": 0.004975124378109453
+    },
+    {
+     "word": "red",
+     "Baseball": 0.15306122448979592,
+     "Basketball": 0.33,
+     "Soccer": 0.19900497512437812
+    },
+    {
+     "word": "of",
+     "Baseball": 0.025510204081632654,
+     "Basketball": 0.025,
+     "Soccer": 0.024875621890547265
+    },
+    {
+     "word": "the",
+     "Baseball": 0.030612244897959183,
+     "Basketball": 0.03,
+     "Soccer": 0.029850746268656716
+    }
+   ],
+   "Soccer": [
+    {
+     "word": "green",
+     "Baseball": 0.030612244897959183,
+     "Basketball": 0.0,
+     "Soccer": 0.5522388059701493
+    },
+    {
+     "word": "and",
+     "Baseball": 0.03571428571428571,
+     "Basketball": 0.065,
+     "Soccer": 0.13930348258706468
+    },
+    {
+     "word": "yellow",
+     "Baseball": 0.02040816326530612,
+     "Basketball": 0.045,
+     "Soccer": 0.06467661691542288
+    },
+    {
+     "word": "black",
+     "Baseball": 0.015306122448979591,
+     "Basketball": 0.1,
+     "Soccer": 0.11940298507462686
+    }
+   ]
+  },
+  "song": {
+   "Baseball": [
+    {
+     "word": "me",
+     "Baseball": 0.38562091503267976,
+     "Basketball": 0.00625,
+     "Soccer": 0.005376344086021506
+    },
+    {
+     "word": "take",
+     "Baseball": 0.38562091503267976,
+     "Basketball": 0.00625,
+     "Soccer": 0.0
+    },
+    {
+     "word": "to",
+     "Baseball": 0.40522875816993464,
+     "Basketball": 0.03125,
+     "Soccer": 0.0
+    },
+    {
+     "word": "out",
+     "Baseball": 0.3660130718954248,
+     "Basketball": 0.0,
+     "Soccer": 0.0
+    }
+   ],
+   "Basketball": [
+    {
+     "word": "you",
+     "Baseball": 0.026143790849673203,
+     "Basketball": 0.10625,
+     "Soccer": 0.021505376344086023
+    },
+    {
+     "word": "drake",
+     "Baseball": 0.013071895424836602,
+     "Basketball": 0.075,
+     "Soccer": 0.0
+    },
+    {
+     "word": "rock",
+     "Baseball": 0.026143790849673203,
+     "Basketball": 0.075,
+     "Soccer": 0.021505376344086023
+    },
+    {
+     "word": "i",
+     "Baseball": 0.0392156862745098,
+     "Basketball": 0.08125,
+     "Soccer": 0.026881720430107527
+    }
+   ],
+   "Soccer": [
+    {
+     "word": "waka",
+     "Baseball": 0.0,
+     "Basketball": 0.0,
+     "Soccer": 0.543010752688172
+    },
+    {
+     "word": "shakira",
+     "Baseball": 0.0,
+     "Basketball": 0.0,
+     "Soccer": 0.25806451612903225
+    },
+    {
+     "word": "africa",
+     "Baseball": 0.0,
+     "Basketball": 0.0,
+     "Soccer": 0.16666666666666666
+    },
+    {
+     "word": "time",
+     "Baseball": 0.0,
+     "Basketball": 0.0,
+     "Soccer": 0.16666666666666666
+    }
+   ]
+  },
+  "feel": {
+   "Baseball": [
+    {
+     "word": "bored",
+     "Baseball": 0.2722772277227723,
+     "Basketball": 0.054455445544554455,
+     "Soccer": 0.0891089108910891
+    },
+    {
+     "word": "relaxed",
+     "Baseball": 0.08415841584158416,
+     "Basketball": 0.0049504950495049506,
+     "Soccer": 0.0
+    },
+    {
+     "word": "confused",
+     "Baseball": 0.07425742574257425,
+     "Basketball": 0.0049504950495049506,
+     "Soccer": 0.0
+    },
+    {
+     "word": "boring",
+     "Baseball": 0.04950495049504951,
+     "Basketball": 0.009900990099009901,
+     "Soccer": 0.01485148514851485
+    }
+   ],
+   "Basketball": [
+    {
+     "word": "fast",
+     "Baseball": 0.0,
+     "Basketball": 0.054455445544554455,
+     "Soccer": 0.0
+    },
+    {
+     "word": "energetic",
+     "Baseball": 0.0049504950495049506,
+     "Basketball": 0.0594059405940594,
+     "Soccer": 0.034653465346534656
+    },
+    {
+     "word": "engaged",
+     "Baseball": 0.0049504950495049506,
+     "Basketball": 0.0297029702970297,
+     "Soccer": 0.01485148514851485
+    },
+    {
+     "word": "there",
+     "Baseball": 0.01485148514851485,
+     "Basketball": 0.0297029702970297,
+     "Soccer": 0.01485148514851485
+    }
+   ],
+   "Soccer": [
+    {
+     "word": "and",
+     "Baseball": 0.09900990099009901,
+     "Basketball": 0.12871287128712872,
+     "Soccer": 0.21287128712871287
+    },
+    {
+     "word": "excited",
+     "Baseball": 0.09900990099009901,
+     "Basketball": 0.37623762376237624,
+     "Soccer": 0.42574257425742573
+    },
+    {
+     "word": "a",
+     "Baseball": 0.039603960396039604,
+     "Basketball": 0.04455445544554455,
+     "Soccer": 0.07425742574257425
+    },
+    {
+     "word": "nervous",
+     "Baseball": 0.019801980198019802,
+     "Basketball": 0.024752475247524754,
+     "Soccer": 0.054455445544554455
+    }
+   ]
+  }
+ },
+ "named_cues": {
+  "colour": {
+   "green": {
+    "Baseball": 0.030612244897959183,
+    "Basketball": 0.0,
+    "Soccer": 0.5522388059701493
+   },
+   "blue": {
+    "Baseball": 0.5255102040816326,
+    "Basketball": 0.035,
+    "Soccer": 0.21890547263681592
+   },
+   "orange": {
+    "Baseball": 0.02040816326530612,
+    "Basketball": 0.525,
+    "Soccer": 0.004975124378109453
+   },
+   "red": {
+    "Baseball": 0.15306122448979592,
+    "Basketball": 0.33,
+    "Soccer": 0.19900497512437812
+   },
+   "brown": {
+    "Baseball": 0.11734693877551021,
+    "Basketball": 0.115,
+    "Soccer": 0.009950248756218905
+   }
+  },
+  "song": {
+   "waka": {
+    "Baseball": 0.0,
+    "Basketball": 0.0,
+    "Soccer": 0.543010752688172
+   },
+   "take": {
+    "Baseball": 0.38562091503267976,
+    "Basketball": 0.00625,
+    "Soccer": 0.0
+   },
+   "rock": {
+    "Baseball": 0.026143790849673203,
+    "Basketball": 0.075,
+    "Soccer": 0.021505376344086023
+   }
+  }
+ },
+ "tfidf": {
+  "vocab": {
+   "food": 175,
+   "colour": 50,
+   "song": 191,
+   "feel": 259
+  },
+  "n_words": 675,
+  "zero_frac": 0.9828016134946828,
+  "n_numeric": 5,
+  "n_multihot": 21,
+  "n_missing_ind": 5,
+  "n_total": 706
+ },
+ "ratio_features_per_resp": 3.495049504950495,
+ "missing": {
+  "food": {
+   "rate": {
+    "Baseball": 0.039603960396039604,
+    "Basketball": 0.0594059405940594,
+    "Soccer": 0.009900990099009901
+   },
+   "overall": 0.036303630363036306,
+   "count": 22,
+   "p": 0.005198960207958408
+  },
+  "colour": {
+   "rate": {
+    "Baseball": 0.0297029702970297,
+    "Basketball": 0.009900990099009901,
+    "Soccer": 0.0049504950495049506
+   },
+   "overall": 0.01485148514851485,
+   "count": 9,
+   "p": 0.03059388122375525
+  },
+  "song": {
+   "rate": {
+    "Baseball": 0.24257425742574257,
+    "Basketball": 0.2079207920792079,
+    "Soccer": 0.07920792079207921
+   },
+   "overall": 0.17656765676567657,
+   "count": 107,
+   "p": 0.0001999600079984003
+  },
+  "feel": {
+   "rate": {
+    "Baseball": 0.0,
+    "Basketball": 0.0,
+    "Soccer": 0.0
+   },
+   "overall": 0.0,
+   "count": 0,
+   "p": NaN
+  },
+  "pay": {
+   "rate": {
+    "Baseball": 0.06930693069306931,
+    "Basketball": 0.06435643564356436,
+    "Soccer": 0.0891089108910891
+   },
+   "overall": 0.07425742574257425,
+   "count": 45,
+   "p": 0.2699460107978404
+  },
+  "pay_blank": {
+   "rate": {
+    "Baseball": 0.009900990099009901,
+    "Basketball": 0.0049504950495049506,
+    "Soccer": 0.0049504950495049506
+   },
+   "overall": 0.006600660066006601,
+   "count": 4,
+   "p": 1.0
+  }
+ },
+ "corr": {
+  "ease": {
+   "ease": 1.0,
+   "strategy_n": 0.032,
+   "injury_n": 0.11,
+   "individual_n": -0.047,
+   "pay_log": 0.158
+  },
+  "strategy_n": {
+   "ease": 0.032,
+   "strategy_n": 1.0,
+   "injury_n": 0.307,
+   "individual_n": -0.16,
+   "pay_log": 0.149
+  },
+  "injury_n": {
+   "ease": 0.11,
+   "strategy_n": 0.307,
+   "injury_n": 1.0,
+   "individual_n": -0.071,
+   "pay_log": 0.086
+  },
+  "individual_n": {
+   "ease": -0.047,
+   "strategy_n": -0.16,
+   "injury_n": -0.071,
+   "individual_n": 1.0,
+   "pay_log": -0.026
+  },
+  "pay_log": {
+   "ease": 0.158,
+   "strategy_n": 0.149,
+   "injury_n": 0.086,
+   "individual_n": -0.026,
+   "pay_log": 1.0
+  }
+ },
+ "corr_max": [
+  "injury_n",
+  "strategy_n",
+  0.30707435797500127
+ ],
+ "tables": {
+  "features": [
+   {
+    "feature": "ease",
+    "type": "numeric 0\u201310",
+    "blank_pct": 0.0,
+    "missing_pct": 0.0,
+    "unique": 12,
+    "representation": "median impute, min-max"
+   },
+   {
+    "feature": "strategy, injury, individual",
+    "type": "ordinal (3 items)",
+    "blank_pct": 0.0,
+    "missing_pct": 0.0,
+    "unique": 5,
+    "representation": "1\u20135, min-max"
+   },
+   {
+    "feature": "where",
+    "type": "multi-select",
+    "blank_pct": 0.0,
+    "missing_pct": 0.0,
+    "unique": 58,
+    "representation": "7 binary columns"
+   },
+   {
+    "feature": "seasons",
+    "type": "multi-select",
+    "blank_pct": 0.0,
+    "missing_pct": 0.0,
+    "unique": 13,
+    "representation": "4 binary columns"
+   },
+   {
+    "feature": "music",
+    "type": "multi-select",
+    "blank_pct": 0.0,
+    "missing_pct": 0.0,
+    "unique": 91,
+    "representation": "10 binary columns"
+   },
+   {
+    "feature": "food",
+    "type": "free text",
+    "blank_pct": 1.9801980198019802,
+    "missing_pct": 3.6303630363036303,
+    "unique": 446,
+    "representation": "word TF-IDF + missing flag"
+   },
+   {
+    "feature": "colour",
+    "type": "free text",
+    "blank_pct": 0.8250825082508251,
+    "missing_pct": 1.4851485148514851,
+    "unique": 143,
+    "representation": "word TF-IDF + missing flag"
+   },
+   {
+    "feature": "song",
+    "type": "free text",
+    "blank_pct": 7.425742574257426,
+    "missing_pct": 17.656765676567655,
+    "unique": 317,
+    "representation": "word TF-IDF + missing flag"
+   },
+   {
+    "feature": "feel",
+    "type": "free text",
+    "blank_pct": 0.0,
+    "missing_pct": 0.0,
+    "unique": 347,
+    "representation": "word TF-IDF + missing flag"
+   },
+   {
+    "feature": "pay",
+    "type": "number in text",
+    "blank_pct": 0.6600660066006601,
+    "missing_pct": 7.425742574257426,
+    "unique": 242,
+    "representation": "parse, cap, log1p, flag"
+   }
+  ],
+  "numeric": [
+   {
+    "feature": "Ease (0\u201310)",
+    "gap_over_sd": 0.9839992476522845,
+    "Baseball_mean": 4.017326732673268,
+    "Baseball_sd": 2.046948166951787,
+    "Basketball_mean": 6.02970297029703,
+    "Basketball_sd": 2.1205248836033928,
+    "Soccer_mean": 6.158415841584159,
+    "Soccer_sd": 2.348843997527916
+   },
+   {
+    "feature": "Strategy (1\u20135)",
+    "gap_over_sd": 0.4767552539792441,
+    "Baseball_mean": 3.485148514851485,
+    "Baseball_sd": 1.066111746694768,
+    "Basketball_mean": 3.881188118811881,
+    "Basketball_sd": 0.7953487762472734,
+    "Soccer_mean": 3.9306930693069306,
+    "Soccer_sd": 0.9224391820756225
+   },
+   {
+    "feature": "Injury risk (1\u20135)",
+    "gap_over_sd": 0.9507817878030884,
+    "Baseball_mean": 2.9455445544554455,
+    "Baseball_sd": 0.9884934768254252,
+    "Basketball_mean": 3.8316831683168315,
+    "Basketball_sd": 0.8817588362964823,
+    "Soccer_mean": 3.757425742574257,
+    "Soccer_sd": 0.9226661060289468
+   },
+   {
+    "feature": "Individual vs team (1\u20135)",
+    "gap_over_sd": 0.7541237721648668,
+    "Baseball_mean": 3.727722772277228,
+    "Baseball_sd": 1.050999885149052,
+    "Basketball_mean": 3.618811881188119,
+    "Basketball_sd": 1.0548360907579897,
+    "Soccer_mean": 2.9207920792079207,
+    "Soccer_sd": 1.1034380312877443
+   }
+  ],
+  "missing": [
+   {
+    "field": "song",
+    "Baseball_pct": 24.257425742574256,
+    "Basketball_pct": 20.792079207920793,
+    "Soccer_pct": 7.920792079207921,
+    "all_pct": 17.656765676567655,
+    "p": 0.0001999600079984003
+   },
+   {
+    "field": "food",
+    "Baseball_pct": 3.9603960396039604,
+    "Basketball_pct": 5.9405940594059405,
+    "Soccer_pct": 0.9900990099009901,
+    "all_pct": 3.6303630363036308,
+    "p": 0.005198960207958408
+   },
+   {
+    "field": "colour",
+    "Baseball_pct": 2.9702970297029703,
+    "Basketball_pct": 0.9900990099009901,
+    "Soccer_pct": 0.49504950495049505,
+    "all_pct": 1.4851485148514851,
+    "p": 0.03059388122375525
+   },
+   {
+    "field": "pay (unusable)",
+    "Baseball_pct": 6.9306930693069315,
+    "Basketball_pct": 6.435643564356436,
+    "Soccer_pct": 8.91089108910891,
+    "all_pct": 7.425742574257425,
+    "p": 0.2699460107978404
+   }
+  ]
+ }
+}

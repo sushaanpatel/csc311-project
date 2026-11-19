@@ -1,0 +1,7 @@
+{
+ "text_mode": "unigram",
+ "C": 1.0,
+ "macro_f1_mean": 0.9044709444023955,
+ "accuracy_mean": 0.9044308943089432,
+ "n_features": 632
+}

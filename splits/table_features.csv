@@ -1,0 +1,11 @@
+feature,type,blank_pct,missing_pct,unique,representation
+ease,numeric 0–10,0.0,0.0,12,"median impute, min-max"
+"strategy, injury, individual",ordinal (3 items),0.0,0.0,5,"1–5, min-max"
+where,multi-select,0.0,0.0,58,7 binary columns
+seasons,multi-select,0.0,0.0,13,4 binary columns
+music,multi-select,0.0,0.0,91,10 binary columns
+food,free text,1.9801980198019802,3.6303630363036303,446,word TF-IDF + missing flag
+colour,free text,0.8250825082508251,1.4851485148514851,143,word TF-IDF + missing flag
+song,free text,7.425742574257426,17.656765676567655,317,word TF-IDF + missing flag
+feel,free text,0.0,0.0,347,word TF-IDF + missing flag
+pay,number in text,0.6600660066006601,7.425742574257426,242,"parse, cap, log1p, flag"

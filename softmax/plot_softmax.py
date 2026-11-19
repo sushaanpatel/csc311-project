@@ -7,7 +7,7 @@ import pandas as pd
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-s = pd.read_csv("results/softmax_summary.csv")
+s = pd.read_csv("softmax/results/softmax_summary.csv")
 fig, ax = plt.subplots(figsize=(5, 3.5))
 for mode, g in s.groupby("text_setting"):
     g = g.sort_values("value")
@@ -17,6 +17,6 @@ ax.set_xlabel("C (inverse L2 strength)")
 ax.set_ylabel("Macro-F1 (mean ± std, 5 grouped folds)")
 ax.set_title("Softmax regression: macro-F1 vs C")
 ax.legend()
-os.makedirs("figures", exist_ok=True)
+os.makedirs("softmax/figures", exist_ok=True)
 fig.tight_layout()
-fig.savefig("figures/softmax_C_curve.png", dpi=200)
+fig.savefig("softmax/figures/softmax_C_curve.png", dpi=200)
