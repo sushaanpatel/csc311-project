@@ -1,0 +1,43 @@
+{
+  "complement_nb": {
+    "model": "complement_nb",
+    "text_setting": "unigram+bigram",
+    "params": {
+      "alpha": 0.1,
+      "norm": false
+    },
+    "config_id": "complement_nb__unigram_bigram__30c410ff3c"
+  },
+  "knn": {
+    "model": "knn",
+    "text_setting": "unigram",
+    "params": {
+      "n_neighbors": 11
+    },
+    "config_id": "knn__unigram__fba91f87b2"
+  },
+  "majority": {
+    "model": "majority",
+    "text_setting": "unigram",
+    "params": {},
+    "config_id": "majority__unigram__44136fa355"
+  },
+  "random_forest": {
+    "model": "random_forest",
+    "text_setting": "unigram",
+    "params": {
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "n_estimators": 200
+    },
+    "config_id": "random_forest__unigram__0e59ad18e1"
+  },
+  "softmax": {
+    "model": "softmax",
+    "text_setting": "unigram",
+    "params": {
+      "C": 0.1
+    },
+    "config_id": "softmax__unigram__b139512297"
+  }
+}

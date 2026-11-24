@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+csc311_project_training_202609.csv
+data/
+.scratch/
+.mplconfig/
+report/role4/*.aux
+report/role4/*.log
+report/role4/*.out

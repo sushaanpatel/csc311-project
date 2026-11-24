@@ -1,0 +1,22 @@
+{
+  "model": "random_forest",
+  "config_id": "random_forest__unigram__0e59ad18e1",
+  "config": {
+    "model": "random_forest",
+    "text_setting": "unigram",
+    "params": {
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "n_estimators": 200
+    },
+    "config_id": "random_forest__unigram__0e59ad18e1"
+  },
+  "projected_accuracy": 0.9207920792079208,
+  "estimate_basis": "pooled selected-candidate grouped OOF accuracy, not independent test accuracy",
+  "mean_fold_accuracy": 0.9208943089430894,
+  "fold_accuracy_sd": 0.020998699241132783,
+  "selection_caveat": "same CV folds used for tuning; estimate can be optimistic",
+  "shift_caveat": "hidden TA/instructor responses may differ from student training responses",
+  "status": "recommendation only; team freeze, Role 1/2 integration, reserved evaluation pending",
+  "softmax_reproduction_max_abs_difference": 0.0
+}

@@ -1,0 +1,10 @@
+{
+  "evaluation/common.py": "16c17ff2c4b0ba03ace53704b0711e2ccda0d6dbb4c03a8fb3bbeadefc938d31",
+  "evaluation/run_experiments.py": "b4dcfc771bd5bb0c10a6c4e6575efd52f6a980c8b5daabf1a060a2bf608dc725",
+  "evaluation/summarize.py": "cc45f2ca8405c71ab733363f2e2434f6f18ccc0f050c54adc50a1a2263d08405",
+  "complement_nb/cnb_np.py": "4ff45bb799a5560f331d3f8821a751a73f6127c6acceaf79c464a7a7aec8d08b",
+  "complement_nb/export_cnb.py": "57c0634e6906d8afed8c7465d9825f9c0e834e3b383e1c118b767bb9e1af7752",
+  "complement_nb/pred_candidate.py": "364f3b2d8ead0eb6b1ae16f538437d72b7f698e77aa72e5c2191e2bbf4204c7f",
+  "report/role4/build_sections.py": "64466cc3780d81e3835246e715deab702c92787bdd81046ef14795c539d9ead6",
+  "tests/test_role4.py": "80d4329e574916065e34e96a48aa0f4092370ea115a9071f5f58030eaaff880d"
+}
