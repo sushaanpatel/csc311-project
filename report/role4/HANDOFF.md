@@ -1,6 +1,6 @@
 # Muhammad's role four handoff
 
-Completed locally on November 24, 2026, from commit `596e735dd8bd63d012dcc30028f0df461e9ea5f3`, branch `role4-complement-nb-evaluation`. Nothing has been pushed, merged, submitted, or sent to teammates.
+Prepared on November 24, 2026, from commit `596e735dd8bd63d012dcc30028f0df461e9ea5f3`. Publish and review this work on branch `role4-complement-nb-evaluation`. No merge into main or course submission has been performed.
 
 ## What is finished
 

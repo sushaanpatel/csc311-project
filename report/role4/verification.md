@@ -33,4 +33,4 @@ The code-review skill's Standards and Spec reviews used fresh read-only subagent
 - Generated PDF has exactly two US-letter pages. Executive Summary is one paragraph under one-quarter page. The Results section occupies exactly one page.
 - Both final page renders and all six figures were inspected. Tables, labels, confusion counts and figure axes fit without clipping or overlap. No overfull/underfull LaTeX warning.
 - The PDF explicitly identifies itself as Role 4 report sections. It does not claim to be the complete team report or a final deployed-model decision.
-- Raw training CSV and virtual environment are excluded from deliverable archives. No file was uploaded or submitted.
+- Raw training CSV and virtual environment are excluded from deliverable archives. No course submission has been performed.
