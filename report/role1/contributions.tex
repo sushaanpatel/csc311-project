@@ -1,0 +1,20 @@
+% Contributions and Learning (report Section 5): 3-4 bullets, at most three sentences each.
+% DRAFT assembled by Role 1. Each person must confirm their facts and write their own lesson
+% (replace the bracketed TODOs). Facts below are taken from each person's commits and handoff notes.
+\section{Contributions and Learning}
+\begin{itemize}
+\item \textbf{Brandon Kochnari} tuned the random forest over 12 configurations (60 grouped-CV fits),
+  exported its 200 trees to plain arrays with a NumPy inference routine that reproduces scikit-learn's
+  probabilities exactly, built a pre-submission checker for the prediction script, and wrote the Data
+  Exploration section. The most important lesson was that matching predicted labels does not prove two
+  implementations agree: two deliberate bugs left every training label unchanged and were caught only
+  by comparing probabilities.
+\item \textbf{Sushaan Vipul Patel} implemented and tuned softmax regression, wrote the shared
+  provisional preprocessor and the grouped cross-validation folds, and exported the softmax model for
+  NumPy inference. [TODO Sushaan: most important lesson, one sentence.]
+\item \textbf{Khizar Maraj} [TODO Khizar: final preprocessor and \texttt{pred.py} work, one or two
+  sentences]. [TODO Khizar: most important lesson, one sentence.]
+\item \textbf{Muhammad Bassam Sayed} implemented and tuned Complement Naive Bayes, built the shared
+  evaluation harness, baselines and comparison plots, and drafted the Executive Summary and Results.
+  [TODO Muhammad: most important lesson, one sentence.]
+\end{itemize}

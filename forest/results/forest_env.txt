@@ -1,0 +1,6 @@
+python 3.12.10
+sklearn 1.9.1
+numpy 2.5.5
+pandas 3.1.1
+split/fold seed 311
+RandomForestClassifier n_estimators=200, max_features=sqrt, bootstrap=True, random_state=311, n_jobs=1
