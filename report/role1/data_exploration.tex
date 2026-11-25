@@ -65,10 +65,10 @@ convert to lower case, remove URLs, redaction tags and sport names, use weights 
 $(1+\log\mathrm{count})\times$IDF, consider only words appearing in at least two training answers,
 normalize each field to unit length; if a word does not appear in training, its weight is 0. Min-max
 normalization to $[0,1]$ (min and max on training data, refit in each fold) ensures that ease, Likert
-and log-pay are on the same scale as the binary and TF-IDF columns. This way, L2 regularization terms
-and distances are treated fairly, and all inputs are non-negative for Naive Bayes, while trees remain
-unaffected. This yields 706 variables (5 numbers, 21 choices, 675 words, 5 flags) for 202 individuals,
-where 98.3 percent of word entries are zeroes, making it advantageous to use regularized models.
+and log-pay are on the same scale as the binary and TF-IDF columns. In this manner, the L2 regularization
+terms and the distances are considered equitably, and all the inputs are non-negative for Naive Bayes,
+whereas trees do not change. This gives 706 variables (5 numerics, 21 binaries, 675 words, 5 flags) for
+202 respondents, where 98.3 percent of word entries have zero values.
 
 \begin{table}[h]
 \centering\small\setlength{\tabcolsep}{3.5pt}

@@ -8,11 +8,11 @@ From the data exploration, it can be seen that there are threshold-like gaps (ea
 indoor facility, winter), and the existence of data dependence that relies on the combinations of the
 answers, and this is directly captured by a decision tree through the use of axis-aligned splits and
 no assumption of linear or scaling relationship. There is low bias but high variance with one deep
-tree; hence we take an average of the trees. We use the \texttt{RandomForestClassifier} provided by
-scikit-learn with $T = 200$ trees where each tree is trained using a bootstrap sample from the
-training rows and chooses each split randomly from a square root of the input features (seed 311).
-The forest's prediction averages the class proportions $p_t(k\mid x)$ in the leaf that $x$ reaches in
-each tree:
+tree; hence we take an average of the trees. Our implementation of the Random Forest classifier utilizes the
+\texttt{RandomForestClassifier} module from scikit-learn with $T = 200$ trees in the forest where each
+individual tree is trained on a bootstrap sample from the training data set and splits are done
+randomly considering a square root of input variables (seed 311). The classification decision of the
+forest is based on the average of the leaf class proportions $p_t(k\mid x)$ over all trees:
 \[
   \hat p(k\mid x)=\frac{1}{T}\sum_{t=1}^{T} p_t(k\mid x), \qquad \hat y=\arg\max_k \hat p(k\mid x).
 \]
@@ -31,7 +31,8 @@ The best parameter values are located on the boundary of the grid, so deeper tre
 the fold variance is also higher than the difference from other models. Since \texttt{pred.py} may not
 import scikit-learn, the 200 trees were dumped as NumPy arrays (features and thresholds for splits,
 child indices and leaf-class proportions; 0.52\,MB), along with a NumPy-only function that traverses
-every tree at once. Test runs compare this against scikit-learn on all 606 training examples, corner
-cases (empty text string, unseen words and options, invalid pay figures), and 500 samples precisely on
-thresholds; labels and probability scores are identical, which meant adopting scikit-learn's
-\texttt{float32} casting and ``$x \le$ threshold is a left split'' convention.
+every tree at once. This is tested using comparisons between this algorithm and scikit-learn on the
+entire training set (606 instances), corner cases (such as empty text string, unseen words/choices, and
+incorrect pay numbers), and 500 samples exactly on thresholds; the labels and probabilities are the
+same, which required the use of scikit-learn's \texttt{float32} conversion and ``$x \le$ threshold is
+left split'' criterion.
