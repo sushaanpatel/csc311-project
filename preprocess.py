@@ -1,12 +1,18 @@
-"""PROVISIONAL shared preprocessor (Role 2 may replace it; keep the Preprocessor API identical).
+"""Shared survey preprocessor for CSC311 (Role 2).
 
-numpy + pandas + stdlib only, so pred.py can import it. The cleaning helpers below
-(normalise_text ... parse_price) are copied verbatim from de_analysis.py, because importing
-that module would pull in matplotlib, which pred.py may not use.
+numpy + pandas + stdlib only, so pred.py can import it. Cleaning helpers
+(normalise_text ... parse_price) match de_analysis.py without importing that
+module (which would pull in matplotlib).
 
-Column layout: 5 numeric (ease, strategy, injury, individual, pay) | multi-hot options |
-per-field TF-IDF words (food, colour, song, feel) | 5 missing flags (food, colour, song, feel, pay).
-`id` and `label` are never features.
+API: fit(df), transform(df) -> ndarray, save(path), load(path).
+Fit statistics on fold-train / train rows only; transform applies them unchanged.
+
+Column layout (fixed order; do not reorder without re-exporting model weights):
+  5 numeric  : ease, strategy, injury, individual, pay_log  (median-imputed, min-max)
+  multi-hot  : where, seasons, music options learned at fit
+  TF-IDF     : food, colour, song, feel  (per-field L2-normalised; unigram or +bigram)
+  5 flags    : missing food, colour, song, feel, pay
+`id` and `label` are never features. Unseen options/words map to 0.
 """
 import json
 import re
@@ -47,7 +53,7 @@ MISSING_PATTERNS = {
     "food": re.compile(rf"^(?:{_BLANK_MARKERS}|{_NON_ANSWERS})\.?$"),
     "feel": re.compile(rf"^(?:{_BLANK_MARKERS})\.?$"),
 }
-REDACTED_ONLY = re.compile(r"^\[[^\]]*\]\.?$")  # added: a lone [redaction] is missing in every field
+REDACTED_ONLY = re.compile(r"^\[[^\]]*\]\.?$")  # a lone [redaction] is missing in every field
 
 
 def is_missing_answer(field, text):
@@ -119,11 +125,24 @@ def _minmax(x, lo, hi):
     return np.clip((x - lo) / np.where(span > 0, span, 1.0), 0.0, 1.0)
 
 
+def _n_features_from_params(p):
+    n_num = 5  # ease + 3 Likert + pay
+    n_multi = sum(len(p["options"][f]) for f in MULTI_SELECT_FIELDS)
+    n_words = sum(len(p["vocab"][f]) for f in TEXT_FIELDS)
+    n_flags = 5  # food, colour, song, feel, pay
+    return n_num + n_multi + n_words + n_flags
+
+
 class Preprocessor:
     def __init__(self, text_mode="unigram"):
         assert text_mode in ("unigram", "unigram+bigram")
         self.text_mode = text_mode
         self.p = None  # fitted parameters (JSON-serialisable)
+
+    @property
+    def n_features(self):
+        assert self.p is not None, "fit or load first"
+        return _n_features_from_params(self.p)
 
     # -- raw column extraction -------------------------------------------------------------
     def _numeric(self, df):
@@ -151,7 +170,10 @@ class Preprocessor:
         p["num_median"] = np.nanmedian(num, axis=0).tolist()
         filled = np.where(np.isnan(num), np.array(p["num_median"]), num)
         p["num_min"], p["num_max"] = filled.min(axis=0).tolist(), filled.max(axis=0).tolist()
-        p["pay_cap"] = float(np.percentile(pay[~np.isnan(pay)], PRICE_CAP_PERCENTILE))
+        usable = pay[~np.isnan(pay)]
+        if len(usable) == 0:
+            raise ValueError("no parseable pay values in fit data")
+        p["pay_cap"] = float(np.percentile(usable, PRICE_CAP_PERCENTILE))
         logp = np.log1p(np.minimum(pay, p["pay_cap"]))
         p["pay_median"] = float(np.nanmedian(logp))
         logp = np.where(np.isnan(logp), p["pay_median"], logp)
