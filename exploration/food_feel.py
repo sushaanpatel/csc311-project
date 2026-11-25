@@ -113,8 +113,8 @@ def main(csv_path=DATA, out_dir=OUT_DIR):
         stats[field] = s
     themes = pd.DataFrame(themes).sort_values(["field", "all"], ascending=[False, False])
     tops = pd.DataFrame(tops)
-    themes.to_csv(os.path.join(out_dir, "food_feel_themes.csv"), index=False, float_format="%.4f")
-    tops.to_csv(os.path.join(out_dir, "food_feel_top_answers.csv"), index=False, float_format="%.4f")
+    themes.to_csv(os.path.join(out_dir, "food_feel_themes.csv"), index=False, float_format="%.6f")
+    tops.to_csv(os.path.join(out_dir, "food_feel_top_answers.csv"), index=False, float_format="%.6f")
     with open(os.path.join(out_dir, "food_feel.json"), "w") as fh:
         json.dump({"method": __doc__.split("Counting method.")[1].split("Writes")[0].strip(),
                    "patterns": THEMES, "stats": stats}, fh, indent=1)
