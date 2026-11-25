@@ -9,4 +9,6 @@ Muhammad's implementation, measured results, report inserts and remaining team d
 - [Complement NB inference and artifacts](complement_nb/), with NumPy-only prediction code.
 - [Tuning and comparison figures](evaluation/figures/).
 
-The reference forest currently leads grouped CV. Final team selection, deployment integration and reserved evaluation remain pending. Validation/internal-test splits were not evaluated by this Role 4 work.
+Brandon's forest is the model selected for prediction integration. The shared harness now calls his exact model factory, and the report includes his original tuning plot with its provenance. Deployment integration, final freeze and reserved evaluation remain pending. Validation/internal-test splits were not evaluated by this Role 4 work.
+
+Current roles: Brandon 1, Khizar 2, Sushaan 3, Muhammad 4.

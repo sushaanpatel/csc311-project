@@ -1,0 +1,12 @@
+{
+  "random_forest": {
+    "model": "random_forest",
+    "text_setting": "unigram",
+    "params": {
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "n_estimators": 200
+    },
+    "config_id": "random_forest__unigram__0e59ad18e1"
+  }
+}

@@ -20,6 +20,21 @@ def latex(text):
     return text
 
 
+def validate_forest_reproduction(reproduction, log, selected_id):
+    """Fail closed before printing the current 59/60, one-fewer-correct provenance."""
+    drift = reproduction[(reproduction.macro_f1_difference.abs() > 1e-12) |
+                         (reproduction.accuracy_difference.abs() > 1e-12)]
+    if len(reproduction) != 60 or len(drift) != 1:
+        raise ValueError('forest reproduction pattern changed; review the report prose')
+    row = drift.iloc[0]
+    if (row.text_setting != 'unigram' or str(row.max_depth) != 'None' or
+        int(row.min_samples_leaf) != 1 or int(row.fold) != 2):
+        raise ValueError('different forest candidate/fold drifted; review the report prose')
+    selected_fold = log[(log.config_id == selected_id) & (log.fold == row.fold)]
+    if len(selected_fold) != 1 or abs(row.accuracy_difference * selected_fold.iloc[0].n_valid + 1) > 1e-10:
+        raise ValueError('forest correct-count difference changed; review the report prose')
+
+
 def main():
     families = pd.read_csv(RESULTS/'family_comparison.csv').set_index('model')
     per_class = pd.read_csv(RESULTS/'per_class_metrics.csv')
@@ -39,12 +54,16 @@ def main():
     if len(reproduction) != 60 or reproduction[['macro_f1_difference', 'accuracy_difference']].abs().to_numpy().max() > 1e-12:
         raise ValueError('softmax reproduction changed; review the report prose before rebuilding')
     estimate = 100*rec['projected_accuracy']
+    reconciliation = json.loads((RESULTS/'forest_reconciliation.json').read_text())
+    validate_forest_reproduction(
+        pd.read_csv(RESULTS/'forest_reproduction.csv', keep_default_na=False),
+        pd.read_csv(RESULTS/'experiment_log.csv'), configs['random_forest']['config_id'])
     export = json.loads((ROOT/'complement_nb/artifacts/manifest.json').read_text())
     accuracy = lambda row: f'{100*row.accuracy_mean:.2f}%'
     summary = (
         'We compared L2-regularized softmax regression, Complement Naive Bayes and a 200-tree random forest, '
         'with majority-class and kNN baselines, using five respondent-grouped folds and fold-specific preprocessing. '
-        f'The random forest is the current recommendation, with {accuracy(rf)} mean CV accuracy and '
+        f'Brandon\'s random forest is selected for prediction-script integration, with {accuracy(rf)} mean CV accuracy and '
         f'{rf.macro_f1_mean:.3f} macro-F1, compared with {accuracy(nb)} for Complement NB and {accuracy(soft)} for softmax. '
         'Its ability to combine nonlinear thresholds across survey features is a plausible advantage, although '
         'we did not isolate the cause through ablation. '
@@ -67,8 +86,9 @@ def main():
         'It does not add multiclass priors. Labels match scikit-learn on every training row and normalized scores '
         'agree within 1e-11; these normalized scores are not claimed to be calibrated probabilities.\n\n'
         'For comparison, we re-ran the existing softmax grid of six C values crossed with the same two text '
-        'settings; all 60 fold scores reproduce the existing softmax results. We used a RandomForestClassifier '
-        'benchmark: 200 trees, maximum depth {4, 8, unlimited}, minimum leaf size {1, 5}, both text settings, '
+        'settings; all 60 fold scores reproduce the existing softmax results. The shared harness calls '
+        'Brandon\'s forest.tune_forest.make_model directly: 200 trees, maximum depth {4, 8, unlimited}, '
+        'minimum leaf size {1, 5}, both text settings, '
         'bootstrap=True and max_features=sqrt, seed 311. This also used 12 candidates and 60 fits. '
         'The kNN baseline searched k in {1, 3, 5, 7, 11, 15, 21, 31}, with uniform voting and Euclidean distance, '
         'under both text settings. The majority baseline always predicted the most frequent fold-train class.\n\n'
@@ -79,7 +99,11 @@ def main():
         'existing softmax tie policy to all families. The family recommendation uses the highest selected '
         'mean macro-F1. The selected CNB alpha and softmax C are interior to the search; the forest uses '
         'unlimited depth and the smallest valid leaf size. Equal candidate counts do not imply equal compute. '
-        'Paired fold differences are reported descriptively because overlapping training folds are dependent.'
+        'Paired fold differences are reported descriptively because overlapping training folds are dependent. '
+        'The tables and error analysis use the common-harness rerun of this same forest implementation. '
+        'Brandon\'s original log and plot are retained unchanged; 59 of 60 fold results reproduce exactly. '
+        'One fold has one fewer correct prediction locally, so selected mean macro-F1 is 0.921 locally '
+        'versus 0.923 originally. The cause of this small difference is not established; the selected configuration is unchanged.'
     )
     slices = pd.read_csv(RESULTS/'error_slices.csv').set_index('slice')
     recall = per_class[per_class.model == 'random_forest'].set_index('class')
@@ -90,11 +114,10 @@ def main():
     paired = pd.read_csv(RESULTS/'paired_fold_differences.csv')
     diff_sd = float(paired[(paired.a == 'complement_nb') & (paired.b == 'random_forest')].sd_difference.iloc[0])*100
     comparison = (
-        f'The reference forest leads by {100*(rf.macro_f1_mean-nb.macro_f1_mean):.2f} macro-F1 percentage points '
+        f'Brandon\'s forest leads by {100*(rf.macro_f1_mean-nb.macro_f1_mean):.2f} macro-F1 percentage points '
         f'over CNB and {100*(rf.macro_f1_mean-soft.macro_f1_mean):.2f} over softmax. '
         f'The paired forest-minus-CNB differences have SD {diff_sd:.2f} points, so these folds do not establish '
-        'a decisive superiority claim. The reference forest is the recommended candidate, pending team freeze '
-        'and integration into pred.py. Its selected settings are unigram text, 200 trees, unlimited depth '
+        'a decisive superiority claim. The selected forest for pred.py uses unigram text, 200 trees, unlimited depth '
         'and minimum leaf size 1.'
     )
     error = (
@@ -108,18 +131,15 @@ def main():
         f'{int(slices.loc["song present", "rows"])} rows with a song answer and '
         f'{100*slices.loc["song missing", "accuracy"]:.1f}% on the '
         f'{int(slices.loc["song missing", "rows"])} rows missing one. '
-        'This post-hoc association is not evidence that missingness causes errors; it can be confounded by class '
-        'and respondent differences. No features or settings were changed after examining these errors.'
+        'This post-hoc association is not causal evidence. No settings changed after this analysis.'
     )
     projection = (
         f'Our single-number projected hidden-test accuracy is {estimate:.1f}%, the pooled grouped out-of-fold '
-        f'accuracy of the selected forest, consistent with its {100*rf.accuracy_mean:.2f}% mean fold accuracy '
-        f'and {100*rf.accuracy_std:.2f}-point fold SD. This is a development estimate, not an untouched test '
-        'measurement: tuning used the same folds, and hidden responses from TAs/instructors may differ from '
-        'student responses. Reserved validation and internal test remain unevaluated until the team freezes '
-        'its final model and deployment implementation.'
+        f'accuracy of Brandon\'s forest. Mean fold accuracy is {100*rf.accuracy_mean:.2f}% '
+        f'with SD {100*rf.accuracy_std:.2f} points. Tuning used these folds, so the estimate may be optimistic; '
+        'staff-authored hidden responses may differ. Reserved validation and internal test remain unevaluated.'
     )
-    names = {'random_forest': 'Random forest reference', 'complement_nb': 'Complement NB',
+    names = {'random_forest': 'Random forest', 'complement_nb': 'Complement NB',
              'softmax': 'Softmax', 'knn': 'kNN baseline', 'majority': 'Majority baseline'}
     md_table = '| Model | Text | Accuracy, mean +/- SD | Macro-F1, mean +/- SD |\n|---|---|---:|---:|\n'
     tex_rows = []
@@ -131,7 +151,7 @@ def main():
                         f'${row.macro_f1_mean:.3f}\\pm{row.macro_f1_std:.3f}$ \\\\')
     class_md = '| Model | Class | Precision | Recall | F1 |\n|---|---|---:|---:|---:|\n'
     class_tex_rows = []
-    short_names = {'random_forest': 'Forest ref.', 'complement_nb': 'CNB', 'softmax': 'Softmax',
+    short_names = {'random_forest': 'Forest', 'complement_nb': 'CNB', 'softmax': 'Softmax',
                    'knn': 'kNN', 'majority': 'Majority'}
     for family in families.index:
         cells = []
@@ -140,7 +160,13 @@ def main():
             cells.append('/'.join(f'{row[m]:.2f}' for m in ['precision', 'recall', 'f1']))
             class_md += f'| {names[family]} | {c} | {row.precision:.3f} | {row.recall:.3f} | {row.f1:.3f} |\n'
         class_tex_rows.append(short_names[family]+' & '+' & '.join(cells)+r' \\')
-    results = comparison+'\n\n'+md_table+'\nSD describes fold variation, not confidence intervals.\n\n'+class_md+'\n'+error+'\n\n'+projection
+    plot_note = (
+        f'Forest tuning plot: Brandon\'s original five-fold run, selected mean macro-F1 '
+        f'{reconciliation["original_selected_mean_macro_f1"]:.3f}. The common-harness rerun used in all tables '
+        f'has mean {rf.macro_f1_mean:.3f}; one fold differs by one correct prediction. '
+        'Both select the same model. Solid curves show validation macro-F1; dashed curves show training accuracy.'
+    )
+    results = comparison+'\n\n'+md_table+'\nSD describes fold variation, not confidence intervals.\n\n'+class_md+'\n'+error+'\n\n'+plot_note+'\n\n'+projection
     (OUT/'executive_summary.md').write_text(summary+'\n')
     (OUT/'methodology_cnb_evaluation.md').write_text(methodology+'\n')
     (OUT/'results.md').write_text(results+'\n')
@@ -148,8 +174,8 @@ def main():
     contribution = (
         'Muhammad Bassam Sayed implemented and tuned Complement NB, exported its NumPy inference, and built '
         'the shared grouped evaluation harness, baselines, comparison plots and Results/Executive Summary drafts. '
-        'He also ran a reference forest benchmark because no Role 1 forest implementation was present at the '
-        'starting commit. Learning reflection for Muhammad to personalize: explain what you learned about '
+        'He reconciled the comparison with Brandon\'s actual forest implementation and retained its original tuning plot. '
+        'Learning reflection for Muhammad to personalize: explain what you learned about '
         'leakage-safe preprocessing, fair tuning or exporting inference without scikit-learn.'
     )
     (OUT/'contribution_draft.md').write_text(contribution+'\n')
@@ -165,18 +191,22 @@ Model & Text & Accuracy & Macro-F1\\\midrule
 {\footnotesize Mean $\pm$ fold SD. Five fixed grouped folds; SD is not a confidence interval.}
 \par\medskip
 '''+latex(error)+r'''
-\par\smallskip
-\begin{minipage}[c]{.56\linewidth}\scriptsize
+\begin{center}\scriptsize
 Pooled out-of-fold precision/recall/F1, in that order.\\[3pt]
 \begin{tabular}{lccc}\toprule
 Model & Baseball & Basketball & Soccer\\\midrule
 '''+ '\n'.join(class_tex_rows)+r'''
 \bottomrule\end{tabular}
+\end{center}
+\begin{minipage}[c]{.56\linewidth}
+\includegraphics[width=\linewidth]{../../forest/figures/forest_depth_curve.png}
 \end{minipage}\hfill
 \begin{minipage}[c]{.42\linewidth}
 \includegraphics[width=\linewidth]{../../evaluation/figures/recommended_confusion.png}
 \end{minipage}
-\par\medskip
+\par\smallskip
+{\scriptsize '''+latex(plot_note)+r'''}
+\par\smallskip
 '''+latex(projection)+'\n'
     (OUT/'results.tex').write_text(tex_results)
     doc = r'''\documentclass[10pt,letterpaper]{article}
@@ -188,7 +218,7 @@ Model & Baseball & Basketball & Soccer\\\midrule
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
 \begin{document}
 {\Large\bfseries\color{navy}Role 4: report sections}\hfill November 24, 2026
-\par{\small Working draft. Not the complete team report. Forest is a recommendation pending integration.}
+\par{\small Working draft. Not the complete team report. Uses Brandon's forest selected for prediction integration.}
 \section*{Executive Summary}
 \input{executive_summary.tex}
 \section*{Methodology insert: Complement NB and evaluation}

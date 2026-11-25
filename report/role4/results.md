@@ -1,8 +1,8 @@
-The reference forest leads by 0.98 macro-F1 percentage points over CNB and 1.49 over softmax. The paired forest-minus-CNB differences have SD 2.96 points, so these folds do not establish a decisive superiority claim. The reference forest is the recommended candidate, pending team freeze and integration into pred.py. Its selected settings are unigram text, 200 trees, unlimited depth and minimum leaf size 1.
+Brandon's forest leads by 0.98 macro-F1 percentage points over CNB and 1.49 over softmax. The paired forest-minus-CNB differences have SD 2.96 points, so these folds do not establish a decisive superiority claim. The selected forest for pred.py uses unigram text, 200 trees, unlimited depth and minimum leaf size 1.
 
 | Model | Text | Accuracy, mean +/- SD | Macro-F1, mean +/- SD |
 |---|---|---:|---:|
-| Random forest reference | uni | 92.09 +/- 2.10% | 0.921 +/- 0.021 |
+| Random forest | uni | 92.09 +/- 2.10% | 0.921 +/- 0.021 |
 | Complement NB | uni+bi | 91.11 +/- 2.45% | 0.911 +/- 0.024 |
 | Softmax | uni | 90.61 +/- 2.25% | 0.906 +/- 0.022 |
 | kNN baseline | uni | 86.14 +/- 0.67% | 0.859 +/- 0.006 |
@@ -12,9 +12,9 @@ SD describes fold variation, not confidence intervals.
 
 | Model | Class | Precision | Recall | F1 |
 |---|---|---:|---:|---:|
-| Random forest reference | Baseball | 0.893 | 0.946 | 0.918 |
-| Random forest reference | Basketball | 0.913 | 0.941 | 0.927 |
-| Random forest reference | Soccer | 0.962 | 0.876 | 0.917 |
+| Random forest | Baseball | 0.893 | 0.946 | 0.918 |
+| Random forest | Basketball | 0.913 | 0.941 | 0.927 |
+| Random forest | Soccer | 0.962 | 0.876 | 0.917 |
 | Complement NB | Baseball | 0.877 | 0.921 | 0.899 |
 | Complement NB | Basketball | 0.889 | 0.955 | 0.921 |
 | Complement NB | Soccer | 0.977 | 0.856 | 0.913 |
@@ -28,6 +28,8 @@ SD describes fold variation, not confidence intervals.
 | Majority baseline | Basketball | 0.000 | 0.000 | 0.000 |
 | Majority baseline | Soccer | 0.000 | 0.000 | 0.000 |
 
-The forest correctly classified 558 of 606 out-of-fold rows. Soccer had the lowest recall, 87.6%, compared with 94.6% for Baseball and 94.1% for Basketball. Of the 25 Soccer errors, 14 were predicted as Baseball and 11 as Basketball. Accuracy was 93.8% on the 499 rows with a song answer and 84.1% on the 107 rows missing one. This post-hoc association is not evidence that missingness causes errors; it can be confounded by class and respondent differences. No features or settings were changed after examining these errors.
+The forest correctly classified 558 of 606 out-of-fold rows. Soccer had the lowest recall, 87.6%, compared with 94.6% for Baseball and 94.1% for Basketball. Of the 25 Soccer errors, 14 were predicted as Baseball and 11 as Basketball. Accuracy was 93.8% on the 499 rows with a song answer and 84.1% on the 107 rows missing one. This post-hoc association is not causal evidence. No settings changed after this analysis.
 
-Our single-number projected hidden-test accuracy is 92.1%, the pooled grouped out-of-fold accuracy of the selected forest, consistent with its 92.09% mean fold accuracy and 2.10-point fold SD. This is a development estimate, not an untouched test measurement: tuning used the same folds, and hidden responses from TAs/instructors may differ from student responses. Reserved validation and internal test remain unevaluated until the team freezes its final model and deployment implementation.
+Forest tuning plot: Brandon's original five-fold run, selected mean macro-F1 0.923. The common-harness rerun used in all tables has mean 0.921; one fold differs by one correct prediction. Both select the same model. Solid curves show validation macro-F1; dashed curves show training accuracy.
+
+Our single-number projected hidden-test accuracy is 92.1%, the pooled grouped out-of-fold accuracy of Brandon's forest. Mean fold accuracy is 92.09% with SD 2.10 points. Tuning used these folds, so the estimate may be optimistic; staff-authored hidden responses may differ. Reserved validation and internal test remain unevaluated.

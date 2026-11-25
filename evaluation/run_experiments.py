@@ -18,7 +18,6 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from sklearn.dummy import DummyClassifier
-from sklearn.ensemble import RandomForestClassifier
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.naive_bayes import ComplementNB
 from sklearn.neighbors import KNeighborsClassifier
@@ -27,6 +26,7 @@ from threadpoolctl import threadpool_limits
 from evaluation.common import ROOT, SEED, config_id, load_training, metrics, select_candidate, sha256
 from preprocess import Preprocessor
 from softmax.tune_softmax import make_model
+from forest.tune_forest import make_model as make_forest_model, N_TREES
 
 GRID = [.001, .01, .1, 1., 10., 100.]
 
@@ -59,8 +59,9 @@ def model_for(candidate):
     if family == 'softmax':
         return make_model(p['C'])
     if family == 'random_forest':
-        return RandomForestClassifier(**p, max_features='sqrt', bootstrap=True,
-                                      random_state=SEED, n_jobs=1)
+        if p['n_estimators'] != N_TREES:
+            raise ValueError('forest candidate must match the deployment factory tree count')
+        return make_forest_model(p['max_depth'], p['min_samples_leaf'])
     if family == 'knn':
         return KNeighborsClassifier(**p, weights='uniform', metric='euclidean', algorithm='brute', n_jobs=1)
     if family == 'majority':
@@ -99,6 +100,7 @@ def run(data, out, families, smoke=False):
                         warnings.simplefilter('always')
                         model.fit(Xtr, tr.label.to_numpy())
                         pred = model.predict(Xva)
+                        train_accuracy = float(np.mean(model.predict(Xtr) == tr.label.to_numpy())) if candidate['model'] == 'random_forest' else None
                     if any(issubclass(w.category, ConvergenceWarning) for w in caught):
                         raise RuntimeError(f'non-converged fit: {candidate["config_id"]}, fold {fold}')
                     record = {k: candidate[k] for k in ('config_id', 'model', 'text_setting')}
@@ -108,6 +110,10 @@ def run(data, out, families, smoke=False):
                                   seconds=round(time.perf_counter()-start, 6), converged=True,
                                   preprocessor_sha256=sha256(pp_path),
                                   warnings=' | '.join(sorted(set(str(w.message) for w in caught))))
+                    if candidate['model'] == 'random_forest':
+                        record.update(train_accuracy=train_accuracy,
+                                      total_nodes=sum(tree.tree_.node_count for tree in model.estimators_),
+                                      mean_tree_depth=float(np.mean([tree.get_depth() for tree in model.estimators_])))
                     record.update(metrics(va.label.to_numpy(), pred))
                     rows.append(record)
                     for source_row, person, true, predicted in zip(va.source_row, va.id, va.label, pred):
@@ -131,7 +137,7 @@ def run(data, out, families, smoke=False):
             for family, s in summary.groupby('model')}
     (out / 'selected_configs.json').write_text(json.dumps(best, indent=2)+'\n')
     source_paths = ['preprocess.py', 'folds.json'] + [f'splits/split_{s}_ids.txt' for s in ('train', 'val', 'test')]
-    source_paths += ['evaluation/common.py', 'evaluation/run_experiments.py', 'softmax/tune_softmax.py']
+    source_paths += ['evaluation/common.py', 'evaluation/run_experiments.py', 'softmax/tune_softmax.py', 'forest/tune_forest.py']
     metadata = {'created_utc': datetime.now(timezone.utc).isoformat(), 'python': platform.python_version(),
                 'packages': {p: importlib.metadata.version(p) for p in ('numpy', 'pandas', 'scikit-learn', 'scipy', 'matplotlib')},
                 'starting_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
@@ -140,7 +146,7 @@ def run(data, out, families, smoke=False):
                 'scope': '202 training respondents only; reserved validation/internal-test not evaluated',
                 'protocol': 'five fixed respondent folds; fold-train preprocessing; macro-F1 selection; all fits converged',
                 'selection': 'within .005 of family maximum macro-F1, higher accuracy, fewer mean features, config_id',
-                'rf_status': 'Role 4 reference benchmark; Role 1 implementation absent at starting commit',
+                'rf_status': 'Brandon Role 1 implementation via forest.tune_forest.make_model',
                 'smoke': smoke, 'n_fits': len(log), 'n_candidates': len(summary)}
     (out / 'environment.json').write_text(json.dumps(metadata, indent=2)+'\n')
     print(summary[summary.config_id.isin([c['config_id'] for c in best.values()])]

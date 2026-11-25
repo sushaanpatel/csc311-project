@@ -12,7 +12,7 @@ from sklearn.naive_bayes import ComplementNB
 from complement_nb.cnb_np import load_params, predict_np, predict_proba_np
 from complement_nb.export_cnb import export_model
 from evaluation.common import CLASSES, ROOT, experiment_data, metrics, select_candidate, sha256, validate_folds
-from evaluation.run_experiments import candidates
+from evaluation.run_experiments import candidates, model_for
 
 
 @pytest.mark.parametrize('norm', [False, True])
@@ -89,6 +89,50 @@ def test_all_family_grids_have_equal_candidate_budget():
     for model in ['complement_nb', 'softmax', 'random_forest']:
         assert sum(c['model'] == model for c in grid) == 12
     assert len({c['config_id'] for c in grid}) == len(grid)
+
+
+def test_harness_uses_teammate_forest_factory(monkeypatch):
+    import evaluation.run_experiments as runner
+    seen = []
+    sentinel = object()
+    def factory(depth, leaf):
+        seen.append((depth, leaf))
+        return sentinel
+    monkeypatch.setattr(runner, 'make_forest_model', factory)
+    candidate = {'model': 'random_forest', 'params': {'max_depth': None, 'min_samples_leaf': 1, 'n_estimators': 200}}
+    assert model_for(candidate) is sentinel
+    assert seen == [(None, 1)]
+
+
+def test_original_forest_export_matches_reference_labels():
+    from forest.forest_np import load_params as load_forest, predict_np as forest_predict
+    from preprocess import Preprocessor
+    from evaluation.common import load_training
+    df, _ = load_training()
+    pp = Preprocessor().load(ROOT/'forest/artifacts/forest_params_preprocessor.json')
+    params = load_forest(ROOT/'forest/artifacts/forest_params.npz')
+    expected = pd.read_csv(ROOT/'forest/artifacts/forest_reference.csv')
+    assert expected.row.tolist() == df.source_row.tolist()
+    np.testing.assert_array_equal(forest_predict(params, pp.transform(df)), expected.expected.to_numpy())
+
+
+def test_report_rejects_changed_forest_reproduction_claims():
+    from report.role4.build_sections import validate_forest_reproduction
+    r = ROOT/'evaluation/results'
+    reproduction = pd.read_csv(r/'forest_reproduction.csv', keep_default_na=False)
+    log = pd.read_csv(r/'experiment_log.csv')
+    selected_id = json.loads((r/'selected_configs.json').read_text())['random_forest']['config_id']
+    validate_forest_reproduction(reproduction, log, selected_id)
+    changed = reproduction.index[reproduction.accuracy_difference.abs() > 1e-12][0]
+    larger = reproduction.copy()
+    larger.loc[changed, 'accuracy_difference'] *= 2
+    with pytest.raises(ValueError, match='correct-count'):
+        validate_forest_reproduction(larger, log, selected_id)
+    more = reproduction.copy()
+    extra = reproduction.index.difference([changed])[0]
+    more.loc[extra, 'macro_f1_difference'] = .1
+    with pytest.raises(ValueError, match='pattern changed'):
+        validate_forest_reproduction(more, log, selected_id)
 
 
 def test_selection_uses_declared_tie_policy():

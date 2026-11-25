@@ -1,0 +1,33 @@
+{
+  "created_utc": "2026-11-25T04:37:56.559893+00:00",
+  "python": "3.12.14",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "starting_commit": "4e2ac789842ede7ac001aaaa5911522618887a28",
+  "seed": 311,
+  "data_path": "/Users/muhammad/Documents/Codex/2026-09-08/tea/work/role4/csc311-project/csc311_project_training_202609.csv",
+  "data_sha256": "367f5d8c9fcafc6e56c52764163aa4ce90493dc2a4ba1032ada5c9b6126e7646",
+  "source_sha256": {
+    "preprocess.py": "f34c9cb30af094111b909a874d74b6b3158d9a35e080feadab8f9e8ffa34fde0",
+    "folds.json": "2dc528230be455a7c593e0d2105f6ff1dae7a3a979aabc2f5b0a1db1c870f279",
+    "splits/split_train_ids.txt": "ef3b09f0494281db641620d7bcb9c84e36b4ae35e40f68280b4b5217d66854c7",
+    "splits/split_val_ids.txt": "c9ae7067c4226d5f51fc9ecae6f2c9088e86fe60afc11ad8596947210d7dd8e6",
+    "splits/split_test_ids.txt": "981ca29c7733df69681cee4c9a580ad937c32dce0c06e8cd95e88171bde1b5a3",
+    "evaluation/common.py": "16c17ff2c4b0ba03ace53704b0711e2ccda0d6dbb4c03a8fb3bbeadefc938d31",
+    "evaluation/run_experiments.py": "105596fd1557115f0135b503120a142b886c9f8d72571bc0f699c5c8b280e807",
+    "softmax/tune_softmax.py": "bc306b2cc380f2cb2137864eadf13bb85510eab29ac5282d58927dd77ec923d2",
+    "forest/tune_forest.py": "d7a55b053a187f54f7fb4446dfb93f63d68cccf2fc7478215b88da3cce503547"
+  },
+  "scope": "202 training respondents only; reserved validation/internal-test not evaluated",
+  "protocol": "five fixed respondent folds; fold-train preprocessing; macro-F1 selection; all fits converged",
+  "selection": "within .005 of family maximum macro-F1, higher accuracy, fewer mean features, config_id",
+  "rf_status": "Brandon Role 1 implementation via forest.tune_forest.make_model",
+  "smoke": false,
+  "n_fits": 60,
+  "n_candidates": 12
+}

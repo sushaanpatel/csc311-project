@@ -17,6 +17,6 @@
   "fold_accuracy_sd": 0.020998699241132783,
   "selection_caveat": "same CV folds used for tuning; estimate can be optimistic",
   "shift_caveat": "hidden TA/instructor responses may differ from student training responses",
-  "status": "recommendation only; team freeze, Role 1/2 integration, reserved evaluation pending",
+  "status": "Brandon Role 1 forest selected for pred.py integration; final integration, team freeze and reserved evaluation pending",
   "softmax_reproduction_max_abs_difference": 0.0
 }

@@ -1,0 +1,20 @@
+{
+  "reconciled_utc": "2026-11-25T04:38:31.172139+00:00",
+  "implementation": "forest.tune_forest.make_model",
+  "owner": "Brandon Kochnari, Role 1",
+  "source_branch_commit": "e12eeb2",
+  "rerun_directory": "evaluation/forest-rerun",
+  "source_files_sha256": {
+    "forest/tune_forest.py": "d7a55b053a187f54f7fb4446dfb93f63d68cccf2fc7478215b88da3cce503547",
+    "forest/results/forest_folds.csv": "86831bb57b45d6dfbead19367a57b7a35eaa8daba0ae5a731109807a836a69b7",
+    "forest/results/forest_best_config.json": "8776fd86476cbae8bcd238197031de2e07005ed58f4f53184daef73e094c6a32",
+    "forest/figures/forest_depth_curve.png": "0c72b59eb5b8575b57c35b789a7540a2d4a8abb8e484a560eddafe9778ba6dfb"
+  },
+  "original_selected_mean_macro_f1": 0.9225801868246439,
+  "original_selected_mean_accuracy": 0.9225609756097561,
+  "rerun_selected_mean_macro_f1": 0.9209323112038341,
+  "differing_fold_metrics": 1,
+  "max_abs_fold_macro_f1_difference": 0.00823937810404829,
+  "policy": "Current tables/confusions/estimate use one common-harness run of the teammate factory. Original teammate plot is labelled as original-run evidence; no synthetic OOF predictions.",
+  "holdout_scope": "training respondent folds only; validation/internal test untouched"
+}

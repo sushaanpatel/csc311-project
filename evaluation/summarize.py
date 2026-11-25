@@ -2,6 +2,7 @@
 import argparse
 import itertools
 import json
+import shutil
 from pathlib import Path
 
 import matplotlib
@@ -14,7 +15,7 @@ from evaluation.common import CLASSES, ROOT, experiment_data, load_training, met
 from preprocess import TEXT_FIELDS, is_missing_answer, normalise_text
 
 NAMES = {'complement_nb': 'Complement NB', 'softmax': 'Softmax',
-         'random_forest': 'Random forest*', 'knn': 'kNN baseline', 'majority': 'Majority baseline'}
+         'random_forest': 'Random forest', 'knn': 'kNN baseline', 'majority': 'Majority baseline'}
 
 
 def save_plot(fig, directory, name):
@@ -53,25 +54,22 @@ def summarize(results, data=None):
         ax.legend(fontsize=8)
         ax.grid(alpha=.2)
         save_plot(fig, figures, family+'_tuning')
-    rf = summary[summary.model == 'random_forest'].copy()
-    rf['depth'] = rf.params.map(lambda p: json.loads(p)['max_depth'])
-    rf['leaf'] = rf.params.map(lambda p: json.loads(p)['min_samples_leaf'])
-    fig, ax = plt.subplots(figsize=(5.6, 3.4), layout='constrained')
-    for (mode, leaf), group in rf.groupby(['text_setting', 'leaf']):
-        group = group.assign(x=group.depth.map(lambda d: 2 if pd.isna(d) else {4: 0, 8: 1}[d])).sort_values('x')
-        ax.plot(group.x, group.macro_f1_mean, marker='o', label=f'{mode}, min leaf={leaf}')
-    ax.set(xticks=[0, 1, 2], xticklabels=['4', '8', 'Unlimited'], xlabel='Maximum depth',
-           ylabel='Mean grouped-CV macro-F1', title='Random forest reference benchmark, 200 trees')
-    ax.legend(fontsize=7)
-    ax.grid(alpha=.2)
-    save_plot(fig, figures, 'random_forest_tuning')
+    # Use Brandon's published plot verbatim. Its original-run provenance is captioned in the report.
+    source_plot = ROOT/'forest/figures/forest_depth_curve.png'
+    shutil.copy2(source_plot, figures/'random_forest_tuning.png')
+    fig, ax = plt.subplots(figsize=(5.5, 3.6))
+    ax.imshow(plt.imread(source_plot))
+    ax.axis('off')
+    fig.subplots_adjust(0, 0, 1, 1)
+    fig.savefig(figures/'random_forest_tuning.pdf', bbox_inches='tight', pad_inches=0)
+    plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(6.5, 3.4), layout='constrained')
     x = np.arange(len(selected))
     for offset, metric, label in [(-.18, 'accuracy', 'Accuracy'), (.18, 'macro_f1', 'Macro-F1')]:
         ax.bar(x+offset, selected[metric+'_mean'], .34, yerr=selected[metric+'_std'], capsize=3, label=label)
     ax.set(xticks=x, xticklabels=[NAMES[m] for m in selected.model], ylim=(0, 1.05),
-           ylabel='Grouped-CV score', title='Selected candidates on identical respondent folds\nError bars: fold SD; *Role 4 reference forest')
+           ylabel='Grouped-CV score', title='Selected candidates on identical respondent folds\nError bars: fold SD; forest uses Brandon\'s factory')
     ax.tick_params(axis='x', labelsize=8)
     ax.legend()
     save_plot(fig, figures, 'family_comparison')
@@ -148,7 +146,7 @@ def summarize(results, data=None):
                       'mean_fold_accuracy': winner.accuracy_mean, 'fold_accuracy_sd': winner.accuracy_std,
                       'selection_caveat': 'same CV folds used for tuning; estimate can be optimistic',
                       'shift_caveat': 'hidden TA/instructor responses may differ from student training responses',
-                      'status': 'recommendation only; team freeze, Role 1/2 integration, reserved evaluation pending',
+                      'status': 'Brandon Role 1 forest selected for pred.py integration; final integration, team freeze and reserved evaluation pending',
                       'softmax_reproduction_max_abs_difference': max(
                           (abs(r['macro_f1_difference']) for r in reproduction), default=None)}
     (results/'recommendation.json').write_text(json.dumps(recommendation, indent=2)+'\n')

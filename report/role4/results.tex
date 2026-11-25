@@ -1,8 +1,8 @@
-The reference forest leads by 0.98 macro-F1 percentage points over CNB and 1.49 over softmax. The paired forest-minus-CNB differences have SD 2.96 points, so these folds do not establish a decisive superiority claim. The reference forest is the recommended candidate, pending team freeze and integration into pred.py. Its selected settings are unigram text, 200 trees, unlimited depth and minimum leaf size 1.
+Brandon's forest leads by 0.98 macro-F1 percentage points over CNB and 1.49 over softmax. The paired forest-minus-CNB differences have SD 2.96 points, so these folds do not establish a decisive superiority claim. The selected forest for pred.py uses unigram text, 200 trees, unlimited depth and minimum leaf size 1.
 \begin{center}\small
 \begin{tabular}{lccc}\toprule
 Model & Text & Accuracy & Macro-F1\\\midrule
-Random forest reference & uni & $92.09\pm2.10\%$ & $0.921\pm0.021$ \\
+Random forest & uni & $92.09\pm2.10\%$ & $0.921\pm0.021$ \\
 Complement NB & uni+bi & $91.11\pm2.45\%$ & $0.911\pm0.024$ \\
 Softmax & uni & $90.61\pm2.25\%$ & $0.906\pm0.022$ \\
 kNN baseline & uni & $86.14\pm0.67\%$ & $0.859\pm0.006$ \\
@@ -11,21 +11,25 @@ Majority baseline & uni & $33.33\pm0.00\%$ & $0.167\pm0.000$ \\
 \end{center}
 {\footnotesize Mean $\pm$ fold SD. Five fixed grouped folds; SD is not a confidence interval.}
 \par\medskip
-The forest correctly classified 558 of 606 out-of-fold rows. Soccer had the lowest recall, 87.6\%, compared with 94.6\% for Baseball and 94.1\% for Basketball. Of the 25 Soccer errors, 14 were predicted as Baseball and 11 as Basketball. Accuracy was 93.8\% on the 499 rows with a song answer and 84.1\% on the 107 rows missing one. This post-hoc association is not evidence that missingness causes errors; it can be confounded by class and respondent differences. No features or settings were changed after examining these errors.
-\par\smallskip
-\begin{minipage}[c]{.56\linewidth}\scriptsize
+The forest correctly classified 558 of 606 out-of-fold rows. Soccer had the lowest recall, 87.6\%, compared with 94.6\% for Baseball and 94.1\% for Basketball. Of the 25 Soccer errors, 14 were predicted as Baseball and 11 as Basketball. Accuracy was 93.8\% on the 499 rows with a song answer and 84.1\% on the 107 rows missing one. This post-hoc association is not causal evidence. No settings changed after this analysis.
+\begin{center}\scriptsize
 Pooled out-of-fold precision/recall/F1, in that order.\\[3pt]
 \begin{tabular}{lccc}\toprule
 Model & Baseball & Basketball & Soccer\\\midrule
-Forest ref. & 0.89/0.95/0.92 & 0.91/0.94/0.93 & 0.96/0.88/0.92 \\
+Forest & 0.89/0.95/0.92 & 0.91/0.94/0.93 & 0.96/0.88/0.92 \\
 CNB & 0.88/0.92/0.90 & 0.89/0.96/0.92 & 0.98/0.86/0.91 \\
 Softmax & 0.89/0.92/0.90 & 0.90/0.94/0.92 & 0.93/0.86/0.89 \\
 kNN & 0.83/0.92/0.87 & 0.85/0.93/0.89 & 0.93/0.74/0.82 \\
 Majority & 0.33/1.00/0.50 & 0.00/0.00/0.00 & 0.00/0.00/0.00 \\
 \bottomrule\end{tabular}
+\end{center}
+\begin{minipage}[c]{.56\linewidth}
+\includegraphics[width=\linewidth]{../../forest/figures/forest_depth_curve.png}
 \end{minipage}\hfill
 \begin{minipage}[c]{.42\linewidth}
 \includegraphics[width=\linewidth]{../../evaluation/figures/recommended_confusion.png}
 \end{minipage}
-\par\medskip
-Our single-number projected hidden-test accuracy is 92.1\%, the pooled grouped out-of-fold accuracy of the selected forest, consistent with its 92.09\% mean fold accuracy and 2.10-point fold SD. This is a development estimate, not an untouched test measurement: tuning used the same folds, and hidden responses from TAs/instructors may differ from student responses. Reserved validation and internal test remain unevaluated until the team freezes its final model and deployment implementation.
+\par\smallskip
+{\scriptsize Forest tuning plot: Brandon's original five-fold run, selected mean macro-F1 0.923. The common-harness rerun used in all tables has mean 0.921; one fold differs by one correct prediction. Both select the same model. Solid curves show validation macro-F1; dashed curves show training accuracy.}
+\par\smallskip
+Our single-number projected hidden-test accuracy is 92.1\%, the pooled grouped out-of-fold accuracy of Brandon's forest. Mean fold accuracy is 92.09\% with SD 2.10 points. Tuning used these folds, so the estimate may be optimistic; staff-authored hidden responses may differ. Reserved validation and internal test remain unevaluated.
