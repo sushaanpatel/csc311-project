@@ -1,0 +1,37 @@
+% Methodology insert: random forest (Role 1). Numbers from forest/results/forest_summary.csv
+% and forest_best_config.json; parity from forest/tests/test_forest_parity.py.
+\subsection{Random forest}
+
+From the data exploration, it can be seen that there are threshold-like gaps (ease, risk of injury,
+indoor facility, winter), and the existence of data dependence that relies on the combinations of the
+answers, and this is directly captured by a decision tree through the use of axis-aligned splits and
+no assumption of linear or scaling relationship. There is low bias but high variance with one deep
+tree; hence we take an average of the trees. We use the \texttt{RandomForestClassifier} provided by
+scikit-learn with $T = 200$ trees where each tree is trained using a bootstrap sample from the
+training rows and chooses each split randomly from a square root of the input features (seed 311).
+The forest's prediction averages the class proportions $p_t(k\mid x)$ in the leaf that $x$ reaches in
+each tree:
+\[
+  \hat p(k\mid x)=\frac{1}{T}\sum_{t=1}^{T} p_t(k\mid x), \qquad \hat y=\arg\max_k \hat p(k\mid x).
+\]
+The two parameters of tree complexity were tuned -- maximum depth (4, 8 or unlimited) and minimum
+leaf size (1 or 5), for both text parameterizations (unigrams and unigrams + bigrams TF-IDF),
+resulting in 12 setups and 60 trainings on the same five respondent-based splits as used in the other
+models, with the preprocessor being fit again on every split. The configurations were ordered by mean
+macro-F1 score in validation; solutions within 0.005 of the best were separated by validation accuracy
+and, secondarily, by model size (total nodes). Validation macro-F1 increased monotonically with depth
+(unigrams, leaf 1: 0.898 for depth 4, 0.916 for 8 and 0.923 for unlimited), while the latter achieves
+100\% training F1, which is expected: every tree overfits, but not their average. The chosen forest
+operates with unigram text with unlimited depth and leaf size 1 (macro-F1 $0.923 \pm 0.024$ across
+folds). Bigrams increased the number of columns by almost two times (613 to 1{,}210) and did not help
+(0.919), and with unigram text, leaf size 5 caused worse performance at depth 8 and unlimited depth.
+The best parameter values are located on the boundary of the grid, so deeper trees cannot be tested;
+the fold variance is also higher than the difference from other models. Since \texttt{pred.py} may not
+import scikit-learn, the 200 trees were dumped as NumPy arrays (features and thresholds for splits,
+child indices and leaf-class proportions; 0.52\,MB), along with a NumPy-only function that traverses
+every tree at once. Test runs compare this against scikit-learn on all 606 training examples, corner
+cases (empty text string, unseen words and options, invalid pay figures), and 500 samples precisely on
+thresholds; labels and probability scores are identical, which meant adopting scikit-learn's
+\texttt{float32} casting and ``$x \le$ threshold is a left split'' convention.
+
+\textit{(Made with help from AI wording.)}
