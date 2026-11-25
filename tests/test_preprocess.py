@@ -17,6 +17,7 @@ sys.path.insert(0, ROOT)
 
 from preprocess import (  # noqa: E402
     COLUMN_NAMES,
+    TRAINING_HEADERS,
     Preprocessor,
     parse_price,
 )
@@ -52,6 +53,12 @@ def _toy_df(n_per_class=2, with_label=True):
     return df
 
 
+def _full_header_df(n=3):
+    """Toy rows with official long training headers (includes id + label)."""
+    short = _toy_df(n_per_class=1).iloc[:n].reset_index(drop=True)
+    return short.rename(columns=dict(zip(COLUMN_NAMES, TRAINING_HEADERS)))
+
+
 def test_fit_transform_shape_and_finite():
     df = _toy_df()
     pp = Preprocessor("unigram").fit(df)
@@ -59,6 +66,27 @@ def test_fit_transform_shape_and_finite():
     assert X.shape == (len(df), pp.n_features)
     assert np.isfinite(X).all()
     assert X.min() >= 0.0
+
+
+def test_full_headers_id_label_optional_same_matrix():
+    """Dropping id and/or label must not shift features when headers are long."""
+    if not os.path.isfile(ARTIFACT_PREPROC):
+        return
+    pp = Preprocessor().load(ARTIFACT_PREPROC)
+    full = _full_header_df()
+    id_h, label_h = TRAINING_HEADERS[0], TRAINING_HEADERS[-1]
+    variants = {
+        "all": full,
+        "no_label": full.drop(columns=[label_h]),
+        "no_id": full.drop(columns=[id_h]),
+        "no_id_no_label": full.drop(columns=[id_h, label_h]),
+    }
+    base = pp.transform(variants["all"])
+    assert base.shape == (len(full), 706)
+    for name, frame in variants.items():
+        X = pp.transform(frame)
+        assert X.shape == base.shape, name
+        assert np.allclose(X, base), name
 
 
 def test_save_load_roundtrip():

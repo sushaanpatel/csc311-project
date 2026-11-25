@@ -18,7 +18,7 @@ sys.path.insert(0, ROOT)
 
 import pred  # noqa: E402
 from forest.forest_np import load_params, predict_np  # noqa: E402
-from preprocess import Preprocessor  # noqa: E402
+from preprocess import COLUMN_NAMES, TRAINING_HEADERS, Preprocessor  # noqa: E402
 
 ARTIFACT_PARAMS = os.path.join(ROOT, "forest", "artifacts", "forest_params.npz")
 ARTIFACT_PREPROC = os.path.join(
@@ -85,6 +85,48 @@ def test_predict_all_without_label_column():
         pred._PARAMS = None
         labels = pred.predict_all(path)
     assert len(labels) == 6
+
+
+def test_predict_all_full_headers_metadata_optional():
+    """Staff-style long headers: id/label independently optional, same predictions."""
+    rows = []
+    for i in range(6):
+        sport = ["Baseball", "Basketball", "Soccer"][i % 3]
+        rows.append({
+            "id": i // 3 + 1,
+            "ease": float(i % 11),
+            "strategy": "Agree",
+            "injury": "Neutral",
+            "individual": "Disagree",
+            "where": "Outdoor public space",
+            "seasons": "Summer",
+            "music": "Pop",
+            "food": "hot dogs" if i % 3 == 0 else "pizza",
+            "colour": "blue" if i % 3 == 0 else ("orange" if i % 3 == 1 else "green"),
+            "song": "take me out" if i % 3 == 0 else "waka",
+            "feel": "excited",
+            "pay": "$100",
+            "label": sport,
+        })
+    short = pd.DataFrame(rows)
+    full = short.rename(columns=dict(zip(COLUMN_NAMES, TRAINING_HEADERS)))
+    id_h, label_h = TRAINING_HEADERS[0], TRAINING_HEADERS[-1]
+    variants = [
+        full,
+        full.drop(columns=[label_h]),
+        full.drop(columns=[id_h]),
+        full.drop(columns=[id_h, label_h]),
+    ]
+    preds = []
+    with tempfile.TemporaryDirectory() as td:
+        for i, frame in enumerate(variants):
+            path = os.path.join(td, f"v{i}.csv")
+            frame.to_csv(path, index=False)
+            pred._PP = None
+            pred._PARAMS = None
+            preds.append(pred.predict_all(path))
+    assert all(len(p) == 6 for p in preds)
+    assert all(p == preds[0] for p in preds)
 
 
 def test_predict_all_edge_rows():

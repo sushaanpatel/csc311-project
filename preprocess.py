@@ -28,11 +28,30 @@ MIN_DOC_FREQ = 2
 MAX_VOCAB_PER_FIELD = 500
 COLUMN_NAMES = ["id", "ease", "strategy", "injury", "individual", "where", "seasons",
                 "music", "food", "colour", "song", "feel", "pay", "label"]
+# Official training CSV headers (same order as COLUMN_NAMES). Used to rename by name
+# so id/label can be dropped independently without shifting features.
+TRAINING_HEADERS = [
+    "id",
+    "How easy do you think it would be for someone with no prior experience to start playing this sport recreationally? Rate it on a scale from 0 to 10, where 0 means extremely difficult and 10 means extremely easy.",
+    "Success in this sport depends heavily on strategy and planning.",
+    "Players must be comfortable with a high risk of injury.",
+    "Individual brilliance can outweigh teamwork in this sport.",
+    "Where might you play this sport?",
+    "During which seasons would you be most likely to play this sport recreationally in Toronto?",
+    "What types of music do you most associate with this sport?",
+    "What foods and drinks do you associate with watching this sport in the place or culture you know best?",
+    "What colour do you associate with this sport?",
+    "Which song do you associate with this sport?",
+    "How do you feel when you watch this sport?",
+    "How much would you be willing to pay for a decent seat at a professional competition of this sport?",
+    "label",
+]
 LIKERT_CODES = {"strongly disagree": 1, "disagree": 2, "neutral": 3, "agree": 4,
                 "strongly agree": 5}
 LIKERT_FIELDS = ["strategy", "injury", "individual"]
 MULTI_SELECT_FIELDS = ["where", "seasons", "music"]
 TEXT_FIELDS = ["food", "colour", "song", "feel"]
+FEATURE_COLUMNS = COLUMN_NAMES[1:13]  # ease … pay (id/label never required)
 
 
 def normalise_text(value):
@@ -106,11 +125,22 @@ def split_options(cell):
 
 
 def _short_names(df):
-    """Accept short names or the full-question CSV headers (positional: id first, label last)."""
-    if set(COLUMN_NAMES[1:13]) <= set(df.columns):
+    """Map to short feature names. id and label are optional.
+
+    Accepts short aliases (ease…pay) or the official long training headers.
+    Renames by header text, never by column position, so dropping id and/or
+    label cannot shift features.
+    """
+    if set(FEATURE_COLUMNS) <= set(df.columns):
         return df
-    assert df.shape[1] in (13, 14), "expected 13 (no label) or 14 columns"
-    return df.set_axis(COLUMN_NAMES[:df.shape[1]], axis=1)
+    rename = {long: short for long, short in zip(TRAINING_HEADERS, COLUMN_NAMES)
+              if long in df.columns}
+    if rename:
+        df = df.rename(columns=rename)
+    missing = set(FEATURE_COLUMNS) - set(df.columns)
+    if missing:
+        raise ValueError(f"missing required feature columns: {sorted(missing)}")
+    return df
 
 
 def _terms(words, mode):
