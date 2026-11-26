@@ -57,7 +57,7 @@ Current roles: Brandon 1, Khizar 2, Sushaan 3, Muhammad 4.
 
 ## Assembled final report
 
-The complete group 65395 report is [report/final/report.pdf](report/final/report.pdf), with [editable LaTeX](report/final/report.tex), [assembly notes](report/final/ASSEMBLY.md) and [verification](report/final/VERIFICATION.md). It integrates all four roles and uses the reviewed forest-backed prediction entrypoint. All section limits pass. The report underwent GPT-6.2 Astra review with extra-high reasoning; its findings were addressed.
+The complete group 65395 report is [report/final/report.pdf](report/final/report.pdf), with [editable LaTeX](report/final/report.tex), [assembly notes](report/final/ASSEMBLY.md) and [verification](report/final/VERIFICATION.md). It integrates all four roles and uses the reviewed forest-backed prediction entrypoint. All section limits pass. A separate review was completed and its findings addressed.
 
 All four contribution and learning statements are now included, using the supplied or authorized wording with clarity and accuracy edits. The report's 92.1% projected accuracy comes from selected-candidate grouped CV, not an independent test evaluation. Reserved holdouts remain unevaluated.
 

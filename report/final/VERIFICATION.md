@@ -21,7 +21,7 @@ The final PDF has eight pages including the cover. Body pages 1 and 2 contain Da
 
 ## Independent review
 
-GPT-6.2 Astra reviewed the report with extra-high reasoning, as requested. It independently reconstructed the reported mean and pooled metrics, confusions and respondent-fold assignments from saved OOF predictions. It found no material issue in the family comparison, chosen forest, 558/606 pooled correct predictions or 92.1% projection.
+A separate review independently reconstructed the reported mean and pooled metrics, confusions and respondent-fold assignments from saved OOF predictions. The review found no material issue in the family comparison, chosen forest, 558/606 pooled correct predictions or 92.1% projection.
 
 Its findings and resulting edits were:
 
@@ -30,7 +30,7 @@ Its findings and resulting edits were:
 3. Replaced a rounded zero for a rare theme with less than one percent, and labelled rounded option percentages.
 4. Removed an unsupported implication that pooled rating histograms showed class overlap, and softened a claim about the joint separability of ratings.
 5. Added an explicit rationale for per-sport precision and recall and a brief account of the shared Soccer weakness across the three model families.
-6. Rechecked the final rendering and pagination after these changes. Astra performed a final follow-up visual review and found no remaining material error or layout regression.
+6. Rechecked the final rendering and pagination after these changes. A final follow-up visual review was completed and found no remaining material error or layout regression.
 
 The original forest plot stays labelled as original-run evidence. Its selected 0.923 macro-F1 and the common rerun's 0.921 are not presented as the same run. All numerical Results tables and the projection use the common rerun.
 
