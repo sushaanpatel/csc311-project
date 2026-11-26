@@ -1,0 +1,11 @@
+ease & numeric 0--10 & 0.0 & -- & -- & 12 & median impute, min-max \\
+strategy, injury, individual & Likert (3 items) & 0.0 & -- & -- & 5 & ordinal 1--5, min-max \\
+where & multi-select & 0.0 & -- & -- & 58 & 7 binary columns \\
+seasons & multi-select & 0.0 & -- & -- & 13 & 4 binary columns \\
+music & multi-select & 0.0 & -- & -- & 91 & 10 binary columns \\
+food & free text & 3.6 & 4.0/5.9/1.0 & 0.005 & 446 & TF-IDF (175 words) + flag \\
+colour & free text & 1.5 & 3.0/1.0/0.5 & 0.031 & 143 & TF-IDF (50 words) + flag \\
+song & free text & 17.7 & 24.3/20.8/7.9 & $<$0.001 & 317 & TF-IDF (191 words) + flag \\
+feel & free text & 0.0 & -- & -- & 347 & TF-IDF (259 words) + flag \\
+pay & number in text & 7.4 & 6.9/6.4/8.9 & 0.270 & 242 & parse, cap, log1p, flag \\
+\bottomrule

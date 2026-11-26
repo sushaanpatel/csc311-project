@@ -1,0 +1,66 @@
+{
+ "method": "An answer \"mentions\" a theme if its normalised text matches the theme's\npattern below at least once; repeating a word in one answer still counts once. Each share\nis (answers mentioning the theme) / (non-missing answers), overall or within one sport.\nThemes group spelling variants the preprocessor keeps as separate words (hot dog / hotdog /\nhotdogs, excited / exciting / excitement), so they describe the content, not the features.",
+ "patterns": {
+  "food": {
+   "beer": "\\bbeers?\\b",
+   "hot dog": "\\bhot ?dogs?\\b",
+   "soda, pop or cola": "\\b(?:sodas?|pop|cokes?|cola|coca|pepsi|soft drinks?)\\b",
+   "popcorn": "\\bpopcorn\\b",
+   "pizza": "\\bpizzas?\\b",
+   "chicken or wings": "\\b(?:chicken|wings?)\\b",
+   "fries": "\\bfries\\b",
+   "chips": "\\bchips\\b",
+   "nachos": "\\bnachos?\\b",
+   "burger": "\\b(?:ham)?burgers?\\b",
+   "peanuts": "\\bpeanuts?\\b",
+   "sports drink": "\\b(?:gatorade|powerade|sports? drinks?)\\b",
+   "water": "\\bwater\\b"
+  },
+  "feel": {
+   "excited, exciting, excitement": "\\bexcit\\w*|\\bexited\\b",
+   "bored, boring": "\\bbor(?:ed|ing|edom)\\b",
+   "happy, fun, joy": "\\b(?:happy|happiness|fun|joy\\w*)\\b",
+   "nervous, tense, anxious": "\\b(?:nervous\\w*|tense|tension|anxious|anxiety|stress\\w*)\\b",
+   "energetic, hyped, thrilled": "\\b(?:energ\\w*|hype\\w*|pumped|adrenaline|thrill\\w*)\\b",
+   "interested, engaged, entertained": "\\b(?:interest\\w*|engag\\w*|entertain\\w*|intrigu\\w*)\\b",
+   "relaxed, calm": "\\b(?:relax\\w*|calm\\w*|chill\\w*|peaceful)\\b",
+   "neutral, indifferent, nothing": "\\b(?:neutral|indifferent|nothing|meh)\\b",
+   "confused": "\\bconfus\\w*",
+   "anticipation, suspense": "\\b(?:anticipat\\w*|suspense\\w*)\\b"
+  }
+ },
+ "stats": {
+  "food": {
+   "n_rows": 606,
+   "n_present": 584,
+   "n_missing": 22,
+   "n_present_by_class": {
+    "Baseball": 194,
+    "Basketball": 190,
+    "Soccer": 200
+   },
+   "n_unique_answers": 446,
+   "share_unique_once": 0.690068493150685,
+   "median_words": 3.0,
+   "mean_words": 4.7020547945205475,
+   "share_matching_any_theme": 0.9297945205479452,
+   "share_top_answers": 0.1523972602739726
+  },
+  "feel": {
+   "n_rows": 606,
+   "n_present": 606,
+   "n_missing": 0,
+   "n_present_by_class": {
+    "Baseball": 202,
+    "Basketball": 202,
+    "Soccer": 202
+   },
+   "n_unique_answers": 347,
+   "share_unique_once": 0.4900990099009901,
+   "median_words": 1.0,
+   "mean_words": 4.100660066006601,
+   "share_matching_any_theme": 0.806930693069307,
+   "share_top_answers": 0.3234323432343234
+  }
+ }
+}

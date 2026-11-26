@@ -1,0 +1,18 @@
+% Standalone preview of Role 1's report sections, to check the Data Exploration page limit.
+% Build: python -m report.role1.build_tables && cd report/role1 && tectonic -X compile role1_sections.tex
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,graphicx,xcolor,hyperref}
+\usepackage[font=small,skip=2pt,belowskip=-4pt]{caption}
+\setlength{\textfloatsep}{6pt}\setlength{\intextsep}{4pt}
+\setcounter{section}{1}
+\begin{document}
+\input{data_exploration.tex}
+\clearpage
+\section{Methodology}
+\input{methodology_forest.tex}
+\clearpage
+\setcounter{section}{4}
+\input{contributions.tex}
+\end{document}
