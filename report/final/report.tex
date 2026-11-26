@@ -1,0 +1,72 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,booktabs,tabularx,array,graphicx,amsmath,amssymb,xcolor,enumitem,fancyhdr,hyperref}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\definecolor{ink}{HTML}{18384B}
+\hypersetup{colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,pdftitle={Sport classification from survey responses},pdfauthor={Group 65395}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\intextsep}{7pt}
+\setlength{\headheight}{14pt}
+\setlist[itemize]{leftmargin=16pt,itemsep=6pt,topsep=4pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small CSC311 project report}
+\fancyhead[R]{\small Group 65395}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\sectionend}[1]{\label{end:#1}}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\vspace*{1.0in}
+{\large University of Toronto\par}
+\vspace{.2in}
+{\large CSC311: Introduction to Machine Learning\par}
+\vspace{.65in}
+{\LARGE\bfseries Sport classification from survey responses\par}
+\vspace{.2in}
+{\Large Project report\par}
+\vspace{.7in}
+{\large Group 65395\par}
+\vspace{.25in}
+Brandon Kochnari\par
+Sushaan Vipul Patel\par
+Khizar Maraj\par
+Muhammad Bassam Sayed\par
+\vfill
+Fall 2026\par
+November 25, 2026
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\setcounter{page}{1}
+\section{Executive summary}\label{start:summary}
+\input{summary.tex}
+\sectionend{summary}
+\section{Data exploration}\label{start:exploration}
+\input{exploration.tex}
+\sectionend{exploration}
+\clearpage
+\section{Methodology}\label{start:methodology}
+\input{methodology.tex}
+\sectionend{methodology}
+\clearpage
+\section{Results}\label{start:results}
+\input{results.tex}
+\sectionend{results}
+\clearpage
+\section{Contributions and learning}
+\input{contributions.tex}
+\paragraph{AI assistance.} AI tools assisted with implementation, tests, analysis scripts, report drafting and editing. Brandon's supplied sections also used AI wording tools. The combined report was checked against the saved experiment outputs and project requirements, including an independent AI review. The contributions above identify responsibility for the project components.
+\section{References}
+\begingroup\small
+\renewcommand{\section}[2]{}%
+\begin{thebibliography}{9}
+\bibitem{sklearn} F. Pedregosa et al. Scikit-learn: Machine Learning in Python. \emph{Journal of Machine Learning Research}, 12:2825--2830, 2011. \url{https://jmlr.org/papers/v12/pedregosa11a.html}.
+\bibitem{forest} Scikit-learn developers. \emph{RandomForestClassifier}, version 1.9.1 documentation. \url{https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html}. Accessed November 25, 2026.
+\bibitem{softmax} Scikit-learn developers. \emph{LogisticRegression}, version 1.9.1 documentation. \url{https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html}. Accessed November 25, 2026.
+\bibitem{cnb} Scikit-learn developers. \emph{ComplementNB}, version 1.9.1 documentation. \url{https://scikit-learn.org/stable/modules/generated/sklearn.naive_bayes.ComplementNB.html}. Accessed November 25, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

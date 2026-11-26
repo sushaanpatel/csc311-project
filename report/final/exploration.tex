@@ -1,0 +1,61 @@
+\paragraph{Data and separation.} The 870 rows come from 290 respondents, each answering once per sport. Shuffling IDs with seed 311 gave 202 training, 44 validation and 44 internal-test respondents, or 606, 132 and 132 rows. Exploration uses training rows only; reserved rows were not explored or evaluated. Grouping each person's rows prevents writing style from crossing splits. ID is not a feature.
+
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}llrX@{}}\toprule
+Feature & Type & Missing \% & Representation \\\midrule
+Ease & Rating, 0 to 10 & 0.0 & Median imputation, min-max scaling \\
+Strategy & Five-point Likert & 0.0 & Ordinal 1 to 5, min-max scaling \\
+Injury & Five-point Likert & 0.0 & Ordinal 1 to 5, min-max scaling \\
+Individual brilliance & Five-point Likert & 0.0 & Ordinal 1 to 5, min-max scaling \\
+Where & Multi-select & 0.0 & 7 binary option indicators \\
+Seasons & Multi-select & 0.0 & 4 binary option indicators \\
+Music & Multi-select & 0.0 & 10 binary option indicators \\
+Food & Free text & 3.6 & 175 unigram TF-IDF columns and a missing flag \\
+Colour & Free text & 1.5 & 50 unigram TF-IDF columns and a missing flag \\
+Song & Free text & 17.7 & 191 unigram TF-IDF columns and a missing flag \\
+Feel & Free text & 0.0 & 259 unigram TF-IDF columns and a missing flag \\
+Pay & Amount written as text & 7.4 & Parse, cap, log-transform, scale and flag missing \\
+\bottomrule\end{tabularx}
+\caption{All 12 input features. Missing rates follow the field-specific cleaning rules. Column counts refer to a unigram preprocessor fitted on all 606 training rows, not a CV fold.}
+\label{tab:features}
+\end{table}
+
+\paragraph{Distributions and class balance.} Training has 202 examples per sport, so a constant predictor achieves 33.3\% accuracy and resampling is unnecessary. Figure~\ref{fig:distributions} shows the ratings. The largest numeric correlation is 0.31, between injury and strategy. Multi-select fields have 58, 13 and 91 combinations, favouring individual option indicators. Outdoor public space, school or university facilities and summer are common, at 88.6\%, 86.1\% and 91.3\%; classical or jazz music is rare, at 3.5\%.
+
+\begin{figure}[h]
+\centering\includegraphics[width=.98\linewidth]{../../splits/fig1_distributions.pdf}
+\caption{Training class balance and ratings. Ease spans the scale; agreement is the most frequent Likert response.}
+\label{fig:distributions}
+\end{figure}
+
+\paragraph{Missing answers and pay outliers.} We normalize Unicode, case and whitespace in text. Blanks and field-specific non-answers are missing, but ``nothing'' and ``bored'' remain valid feelings. Song missingness differs by sport, at 24.3\% for Baseball, 20.8\% for Basketball and 7.9\% for Soccer, which motivates missing flags. Pay has 512 single amounts, 34 ranges, 15 zero/free answers and 45 unusable answers. Qualitative responses, ambiguous amounts, foreign currencies and blanks are unusable; ranges use midpoints. Parsed pay has median 100 and maximum 5{,}000. Capping at its training 99th percentile, 1{,}320, then applying $\log(1+x)$ limits outlier influence. These statistics are refitted per CV training fold.
+
+\paragraph{Text content.} Food has 446 distinct answers among 584 non-missing responses; 69\% of responses occur only once. Median lengths are three words for food and one for feel. Table~\ref{tab:themes} groups spelling variants for exploration, not as extra model features. Hot dogs favour Baseball, beer favours Soccer, and chicken or wings favour Basketball; shared themes provide incomplete cues.
+
+\begin{table}[h]
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{\hspace{18pt}}lrrr@{}}\toprule
+Food theme & B & Bk & S & Feel theme & B & Bk & S \\\midrule
+Soda, pop or cola & 35 & 43 & 39 & Excitement & 19 & 43 & 52 \\
+Beer & 36 & 18 & 52 & Boredom & 33 & 6 & 10 \\
+Hot dog & 68 & 18 & 20 & Nervous or tense & 5 & 12 & 17 \\
+Popcorn & 20 & 22 & 8 & Energetic or hyped & $<1$ & 15 & 11 \\
+Chicken or wings & 6 & 27 & 14 & Interested or engaged & 6 & 12 & 7 \\
+Pizza & 5 & 21 & 15 & Neutral or indifferent & 8 & 6 & 5 \\
+Fries & 11 & 15 & 13 & Happy or joyful & 5 & 5 & 4 \\
+\bottomrule\end{tabular}
+\caption{Non-missing answers mentioning each theme, in percent. B/Bk/S = Baseball/Basketball/Soccer. Food denominators: 194/190/200; feel: 202 each. Themes can overlap; patterns are in \texttt{exploration/food\_feel.py}.}
+\label{tab:themes}
+\end{table}
+
+\paragraph{Predictive patterns.} Figure~\ref{fig:predictive} shows lower ease and injury ratings for Baseball and lower individual brilliance for Soccer. No one rating shows a wide gap between class means. Basketball and Soccer have similar ease, injury and strategy ratings. Options and words add distinctions: Basketball has 97\% indoor and 61\% winter responses; Soccer has 40\% Latin music responses and 55\% green colour answers; 54\% of its non-missing song answers mention ``waka''. Orange appears in 53\% of Basketball colour answers.
+
+\begin{figure}[h]
+\centering\includegraphics[width=1.0\linewidth]{../../splits/fig2_predictive.pdf}
+\caption{Training associations with sport. A and B: means and one standard deviation. C: option prevalence, rounded to whole percentages. Options add distinctions to overlapping ratings.}
+\label{fig:predictive}
+\end{figure}
+
+\paragraph{Consequences for preprocessing and models.} Ordinal scores, binary options and separate TF-IDF blocks give 706 unigram features, with 98.3\% of word entries zero. We remove sport names, URLs and redaction tags; unknown terms contribute zero. Numeric scaling to $[0,1]$ limits scale effects and keeps NB inputs nonnegative. Sparse cues support regularized softmax and Complement NB; thresholds and answer combinations support forests, without a large neural model for only 202 training respondents.

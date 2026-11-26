@@ -1,0 +1,57 @@
+\subsection{Preprocessing and evaluation protocol}
+All model families use the same \texttt{Preprocessor} interface. Its fitted parameters, feature order and text setting are saved as JSON. Neither ID nor label is an input. Feature headers are matched by name, so those two metadata columns can be independently absent without changing the matrix.
+
+\paragraph{Numeric and categorical inputs.} Ease is parsed as a number and Likert answers map to 1 through 5. Pay follows the rules in Section~2. We cap usable pay, take $\log(1+x)$, and impute missing numeric entries with the corresponding training median. Each numeric column is min-max scaled using training bounds; values outside those bounds at prediction time are clipped to $[0,1]$. Constant columns use a denominator of one. Where, seasons and music become sorted option indicators. Their vocabularies are learned only from the fit rows, and unknown options are ignored.
+
+\paragraph{Text representation.} Each text field is processed separately. A missing answer gives an all-zero text block and a missing flag. Present answers are tokenized after removing sport names, URLs and redaction tags. We compare unigrams with unigrams plus adjacent bigrams. Terms must occur in at least two fit-row answers, with at most 500 terms per field, ranked by document frequency and alphabetically for ties. For term $j$ in a field with $n$ fit-row answers, the unnormalized weight is $(1+\log c_j)[1+\log((1+n)/(1+d_j))]$ when count $c_j>0$, where $d_j$ is document frequency. Each field's TF-IDF block is then normalized to unit L2 length if nonzero. All-zero fields stay zero. Five flags record missing food, colour, song, feel and pay. Transforms reject non-finite features. The full-training unigram and bigram settings have 706 and 1{,}441 columns; fold-specific vocabularies are smaller.
+
+\paragraph{Grouped cross-validation.} The five fixed folds partition only the 202 training respondent IDs, with 41, 41, 40, 40 and 40 people held out. For each fold and text setting, we refit medians, scaling, pay cap, option lists, vocabularies and IDF on that fold's training portion. We then transform its held-out rows without refitting. Feature arrays can be reused across candidates within a fold. The 44 validation and 44 internal-test respondents do not enter exploration, tuning, export training or the reported results. This report uses grouped CV evidence rather than claiming an independent test evaluation.
+
+\paragraph{Metrics and selection.} We record accuracy, macro-F1, per-class precision, recall and F1, and a confusion matrix. Accuracy matches the prediction grading criterion. Macro-F1 weights each sport equally and exposes class-specific weaknesses even with balanced data. Recall identifies missed sports; precision identifies unreliable sport predictions. For a class, precision is $TP/(TP+FP)$, recall is $TP/(TP+FN)$, and F1 is $2TP/(2TP+FP+FN)$, with zero for an undefined denominator. Macro-F1 is the mean of the three class F1 values. Confusion matrices use true classes as rows and predictions as columns, in Baseball, Basketball, Soccer order.
+
+Each of the three main families receives 12 candidates and 60 grouped fits. Within a family, candidates within 0.005 of its highest mean macro-F1 are ranked by higher mean accuracy, then fewer mean features, then configuration ID. The final family has the highest selected mean macro-F1. We report sample standard deviations across the five folds, not confidence intervals. Overlapping fold-training sets and the shared tuning procedure prevent treating the five scores as independent test replications.
+
+\clearpage
+\subsection{Model families and training}
+Training uses scikit-learn~\cite{sklearn}; inference exports use custom NumPy code. The common comparison ran with Python 3.12.14, NumPy 2.5.5, pandas 3.1.1, scikit-learn 1.9.1 and SciPy 1.18.1. Split and model seeds are 311. The original softmax and forest runs used Python 3.14.7 and 3.12.10 respectively, with the same NumPy, pandas and scikit-learn versions. Environment records and every fold score are included with the code.
+
+\paragraph{Random forest.} Trees can combine threshold-like rating differences with option and text indicators. Averaging trees reduces the instability of a single tree, though it does not guarantee generalization. We use scikit-learn's forest classifier with 200 trees, bootstrap sampling, Gini impurity and $\sqrt{D}$ candidate features at each split, for $D$ input columns~\cite{forest}. A tree grows greedily until its depth or leaf constraints stop it. There is no gradient optimizer, learning-rate schedule or validation-based early stopping. We search depth and minimum leaf size in Table~\ref{tab:grid}. The forest averages leaf class proportions over trees and predicts their largest component, rather than taking a majority vote of hard tree labels. The selected setting uses unigram text, unlimited depth and minimum leaf size one.
+
+\paragraph{Softmax regression.} A linear score can add evidence from many sparse words. L2 regularization limits large weights when there are more columns than independent respondents. We fit multiclass cross-entropy with scikit-learn's logistic regression, \texttt{solver="lbfgs"}, an L2 weight penalty and an unpenalized intercept~\cite{softmax}. Inverse regularization strength is $C$, so smaller $C$ means stronger shrinkage. L-BFGS is full-batch; we use the default tolerance $10^{-4}$ and a 2{,}000-iteration limit, with no explicit learning-rate schedule or validation-based early stopping. Every CV fit converged, with at most 66 iterations; convergence warnings cause an error. Prediction is $\arg\max_k(Wx+b)_k$. The chosen model has $C=0.1$ and unigram text.
+
+\paragraph{Complement Naive Bayes.} Complement NB estimates each class's feature weights from examples outside that class, with additive smoothing~\cite{cnb}. Its low training cost and use of nonnegative, sparse inputs make it a useful comparison for text-heavy data. Our mixed TF-IDF and survey features do not literally satisfy a word-count generative model, so its suitability is checked empirically. We use \texttt{ComplementNB}, vary smoothing $\alpha$, and keep \texttt{norm=False}. It fits smoothed complement counts directly, with no iterative optimizer, learning rate or early stopping. NumPy prediction takes $\arg\max(XS^T)$ using the exported feature-score matrix $S$; multiclass priors are not added. The selected model uses $\alpha=0.1$ and bigrams. Normalized scores are not assumed to be calibrated probabilities.
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lXll@{}}\toprule
+Model & Grid, crossed with both text settings & Candidates & Selected \\\midrule
+Forest & Depth $\{4,8,\text{unlimited}\}$; leaf size $\{1,5\}$ & 12 & Unlimited, leaf 1; uni \\
+Softmax & $C\in\{.001,.01,.1,1,10,100\}$ & 12 & $C=.1$; uni \\
+Complement NB & $\alpha\in\{.001,.01,.1,1,10,100\}$ & 12 & $\alpha=.1$; uni+bi \\
+kNN baseline & $k\in\{1,3,5,7,11,15,21,31\}$ & 16 & $k=11$; uni \\
+\bottomrule\end{tabularx}
+\caption{Exhaustive search grids. Every candidate uses the same five grouped folds. Uni means unigrams; uni+bi adds adjacent bigrams. Equal candidate counts for the main families do not imply equal compute costs.}
+\label{tab:grid}
+\end{table}
+
+\paragraph{Baselines.} The majority baseline predicts the most frequent fold-training class, with ties resolved as Baseball. kNN uses uniform voting and Euclidean distance on the same scaled feature matrix. Its grid tests sensitivity to neighbourhood size; it selects $k=11$ with unigram text. The majority fit is recorded once per fold. Including the 80 kNN fits gives 265 fits in the shared log.
+
+\paragraph{Export and delivery.} The selected forest and preprocessor are fitted on the 606 training rows, not the reserved splits. \texttt{pred.py} loads the saved 706-column unigram preprocessor and the original selected 200-tree export. Flat arrays store each node's split feature, threshold, children and class proportions. NumPy traversal uses scikit-learn's float32 input conversion and sends equality to the left child. Tests compare labels and probabilities with scikit-learn on every training row, input edge cases and 500 threshold probes. Tests also check the stored export against its saved reference labels. The six runtime files use only the standard library, NumPy and pandas, total about 0.56\,MB and require no network. Clean-runtime checks cover 60-row inputs, absent ID or label, unseen text and options, invalid pay and blank answers. No model is refitted on all 290 respondents for this report.
+
+\clearpage
+\subsection{Search evidence and reproducibility}
+\begin{figure}[h]
+\centering\includegraphics[width=.94\linewidth]{tuning_linear.pdf}
+\caption{Softmax and Complement NB tuning from the common comparison. Points are mean held-out macro-F1 across five respondent folds; error bars are one fold standard deviation. Both regularization grids have interior selected values.}
+\label{fig:linear-tuning}
+\end{figure}
+
+\paragraph{Why these grids were adequate for this comparison.} Log-spaced $C$ and $\alpha$ cover five orders of magnitude. Both select interior values. Bigrams help CNB but not the chosen softmax or forest. The forest grid contrasts shallow, medium and unrestricted trees. Its selected unlimited depth cannot be extended, and leaf size one is the smallest valid value. Tree counts and feature-subsampling rates were fixed, so the search does not establish global optimality.
+
+\begin{figure}[h]
+\centering\includegraphics[width=.74\linewidth]{../../forest/figures/forest_depth_curve.png}
+\caption{Brandon's original forest search. Solid curves show validation macro-F1; dashed curves show training accuracy. Its selected mean macro-F1 is 0.923. The common rerun used in the Results tables gives 0.921 and selects the same configuration. Error bars describe variation across folds.}
+\label{fig:forest-tuning}
+\end{figure}
+
+\paragraph{Reconciling the runs.} The common evaluation calls Brandon's exact forest factory. Of its 60 candidate-fold results, 59 reproduce his original accuracy and macro-F1. One selected-candidate fold has one fewer correct prediction locally. The cause is not established. We retain his original plot with its provenance, but use only the common rerun for comparison tables, error analysis and the 92.1\% projection. All 60 softmax candidate-fold scores reproduce the original logs. This keeps aggregate metrics and pooled predictions internally consistent.

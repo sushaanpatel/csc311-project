@@ -1,0 +1,27 @@
+The random forest has the highest selected mean macro-F1 in Table~\ref{tab:comparison}. Its lead is 0.98 percentage points over CNB and 1.49 over softmax. Paired forest-minus-CNB fold differences have standard deviation 2.96 points, so these folds do not establish a decisive superiority claim. We nevertheless select the forest by the stated rule. Its unigram, 200-tree, unlimited-depth, leaf-size-one configuration is the model used by \texttt{pred.py}.
+
+\begin{table}[h]
+\centering\small
+\input{comparison_table.tex}
+\caption{Selected candidates, mean $\pm$ sample standard deviation across five grouped folds. The same folds tune and compare models. SD is not a confidence interval.}
+\label{tab:comparison}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\input{class_table.tex}
+\caption{Pooled out-of-fold precision / recall / F1. Each sport has support 202. Pooled class metrics and mean fold metrics use different aggregation, so macro-F1 values need not match exactly.}
+\label{tab:classes}
+\end{table}
+
+\begin{minipage}[t]{.43\linewidth}
+\centering\small
+\textbf{Forest confusion counts}\par\smallskip
+\input{confusion_table.tex}
+\par\smallskip{\footnotesize True classes in rows, predicted classes in columns. B = Baseball, Bk = Basketball, S = Soccer.}
+\end{minipage}\hfill
+\begin{minipage}[t]{.54\linewidth}
+The forest correctly classifies 558 of 606 held-out rows. Soccer has the lowest recall, 87.6\%, with 14 errors into Baseball and 11 into Basketball. Baseball and Basketball recall are 94.6\% and 94.1\%. CNB and softmax each correctly classify 173 of 202 Soccer rows, so this is a shared weakness. Accuracy is 93.8\% for the 499 rows with a song answer and 84.1\% for the 107 without one. This post-hoc association does not establish that song availability causes the difference, and no settings changed after inspecting it.
+\end{minipage}
+
+\paragraph{Projected hidden-test accuracy.} Our single-number estimate is \textbf{92.1\%}, from $558/606$ pooled out-of-fold predictions. Mean fold accuracy is 92.09\% with SD 2.10 points. The estimate is conditional on the selected configuration and may be optimistic because tuning used these folds. Staff-written responses may also differ from student responses, including which words or songs they mention. Neither the reserved validation set nor internal test was evaluated, and the exported forest's training accuracy is not used as a test estimate.
