@@ -1,6 +1,6 @@
 # Role four verification
 
-Verified November 24, 2026, against the role description and official report/prediction requirements.
+Initial experiments were verified on November 24, 2026. The integrated checks below were updated on November 25 against the role description and report/prediction requirements.
 
 ## Experiments and evidence
 
@@ -12,7 +12,7 @@ Verified November 24, 2026, against the role description and official report/pre
 
 ## Code and runtime
 
-- `python -m pytest tests softmax/tests forest/tests -q`: 19 passed, no skips. The integration suite includes Brandon's forest parity test, checks that the common harness calls his factory, verifies his original export against its saved reference labels, and rejects stale reproduction claims before report generation.
+- `python -m pytest tests softmax/tests forest/tests -q`: 36 passed, no skips. The integration suite includes Brandon's forest parity test, checks that the common harness calls his factory, verifies his original export against its saved reference labels, and rejects stale reproduction claims before report generation.
 - CNB synthetic tests cover both weight-normalization modes, scores, labels, normalized scores, zero vectors, empty input, export/load and invalid negative/non-finite/dimension inputs.
 - Real-artifact tests cover every training row, missing text/pay, unseen words/options, full CSV headers in reordered columns, absent ID/label columns, and zero-row CSVs.
 - A fresh process blocks sklearn/scipy/matplotlib imports and predicts 60 rows successfully. A separate bundled runtime without those libraries produced 60 predictions in 9.238 seconds including import startup, below the one-minute course limit. This is a local timing, not a guarantee for every machine.
@@ -26,11 +26,11 @@ The code-review skill's Standards and Spec reviews used fresh read-only subagent
 
 - Standards found a custom-CSV summary join risk. It was fixed with recorded paths, explicit relocation support and hash validation; the focused recheck passed. A repeated five-family dispatch was noted as optional cleanup and retained because the current implementation is small and readable.
 - Spec found missing per-class metrics in the report. The Results table now includes all 45 precision/recall/F1 values for the five selected models; the reviewer reconciled every displayed value with the CSV and passed the focused recheck.
-- Forest integration review passed on both axes. The reviewer verified that canonical forest rows equal the exact-factory rerun, all nonforest records are preserved, original forest files are unchanged and current metrics reconcile. A further provenance guard now prevents the report from repeating its 59/60 and one-fewer-correct statements if the measured reproduction pattern changes. No remaining material review finding. Final freeze and prediction integration remain documented dependencies.
+- Forest integration review passed on both axes. The reviewer verified that canonical forest rows equal the exact-factory rerun, all nonforest records are preserved, original forest files are unchanged and current metrics reconcile. A further provenance guard now prevents the report from repeating its 59/60 and one-fewer-correct statements if the measured reproduction pattern changes. No remaining material review finding. The integrated forest-backed prediction entrypoint and fixed preprocessing have since passed the final assembly checks.
 
 ## Document checks
 
 - Generated PDF has exactly two US-letter pages. Executive Summary is one paragraph under one-quarter page. The Results section occupies exactly one page.
 - Both updated page renders were inspected after reconciliation. The PDF remains two US-letter pages, with Results on one page, no overfull/underfull warning, and no clipped or overlapping tables/figures. Brandon's source tuning PNG is retained byte-for-byte and included directly in LaTeX, with an explicit original-versus-rerun caption.
-- The PDF explicitly identifies itself as Role 4 report sections. It uses Brandon's selected forest for planned prediction integration and does not claim the root `pred.py` has already been integrated or that this is the complete team report.
+- The PDF identifies itself as supplementary Role 4 sections. The integrated root `pred.py` uses Brandon's selected forest; the complete eight-page report is under `report/final/` in the assembly branch.
 - Raw training CSV and virtual environment are excluded from deliverable archives. No course submission has been performed.

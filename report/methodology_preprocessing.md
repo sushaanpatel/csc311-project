@@ -12,7 +12,7 @@ All three model families receive the same feature matrix from `preprocess.py`. C
 
 **Missing flags (5 columns).** Binary indicators for missing `food`, `colour`, `song`, `feel`, and unusable/blank `pay`. Song missingness differs by sport in exploration, so the flags are predictive signal, not only imputation bookkeeping.
 
-**Layout and constraints.** Fixed column order is: 5 numeric → multi-hot → four TF-IDF blocks → 5 flags. Fit on all 202 training respondents with unigram text yields **706** columns (matches the exported softmax weights). `transform` rejects non-finite values. Parameters (`medians`, ranges, pay cap, option lists, vocabularies, IDFs, `text_mode`) save/load as JSON so fold evaluation and `pred.py` reuse the same numbers. `id` and `label` are never features; a CSV without `label` still transforms.
+**Layout and constraints.** Fixed column order is: 5 numeric → multi-hot → four TF-IDF blocks → 5 flags. Fit on all 202 training respondents with unigram text yields **706** columns (matches the exported softmax weights). `transform` rejects non-finite values. Parameters (`medians`, ranges, pay cap, option lists, vocabularies, IDFs, `text_mode`) save/load as JSON so fold evaluation and `pred.py` reuse the same numbers. `id` and `label` are never features and are independently optional. Official feature headers are matched by name, so removing either metadata column preserves the feature matrix.
 
 ## Validation setup (no respondent leakage)
 

@@ -32,7 +32,7 @@ Its findings and resulting edits were:
 5. Added an explicit rationale for per-sport precision and recall and a brief account of the shared Soccer weakness across the three model families.
 6. Rechecked the final rendering and pagination after these changes. A final follow-up visual review was completed and found no remaining material error or layout regression.
 
-The original forest plot stays labelled as original-run evidence. Its selected 0.923 macro-F1 and the common rerun's 0.921 are not presented as the same run. All numerical Results tables and the projection use the common rerun.
+The original forest plot stays labelled as original-run evidence. It is distinguished from the common rerun used in the tables. All numerical Results tables and the projection use the common rerun.
 
 ## Contribution statements
 
@@ -40,6 +40,6 @@ All four contribution and learning statements are included. Brandon, Khizar and 
 
 ## Brandon's consistency update
 
-Fetched and integrated Brandon's `random-forest` branch through `d61d043` after his message about the rerun. His change adds the shared-harness 0.921 figure next to the original 0.923 in his methodology; it does not replace the original measurements. Model code, stored artifacts, fold scores, summaries and the original tuning image are byte-identical to the previously reviewed files. The final report already explains both runs and uses only the shared rerun for comparison tables, confusion counts and its projection, so no numerical change to the final PDF is required.
+Fetched and integrated Brandon's `random-forest` branch through `d61d043` after his message about the rerun. His initial change acknowledged the shared-harness rerun; later wording uses the shared result consistently while preserving the original experiment measurements. Model code, stored artifacts, fold scores, summaries and the original tuning image are byte-identical to the previously reviewed files. The final report already explains both runs and uses only the shared rerun for comparison tables, confusion counts and its projection, so no numerical change to the final PDF is required.
 
 Rechecked all final-report evidence hashes, the 59-of-60 fold agreement, the one-correct-prediction difference, the selected forest's mean scores and SDs, and its 558/606 pooled correct predictions directly from saved outputs. All 36 integrated tests passed again. The selected model and 92.1% projection are unchanged. No training or reserved-split evaluation was performed for this check.

@@ -1,6 +1,6 @@
 # Muhammad's role four handoff
 
-Prepared on November 24, 2026, from commit `596e735dd8bd63d012dcc30028f0df461e9ea5f3`. Publish and review this work on branch `role4-complement-nb-evaluation`. No merge into main or course submission has been performed.
+Role 4 work began from commit `596e735dd8bd63d012dcc30028f0df461e9ea5f3`. Updated for the completed group 65395 assembly on November 25, 2026. The integrated report is under `report/final/` on `final-report-assembly`; the two-page PDF beside this handoff contains the Role 4 sections only. No course submission has been performed.
 
 ## What is finished
 
@@ -9,7 +9,7 @@ Prepared on November 24, 2026, from commit `596e735dd8bd63d012dcc30028f0df461e9e
 - Baselines: majority class and kNN, with k in 1,3,5,7,11,15,21,31 under both text settings.
 - Comparison: 12 candidates each for softmax, CNB and Brandon's random forest, with 265 fits in the current shared log including baselines. The forest was re-run through his exact `forest.tune_forest.make_model` factory and replaced the earlier reference entries. Every fit converged. All 60 softmax accuracy and macro-F1 values exactly reproduce the existing teammate logs.
 - Plots: CNB/softmax/forest/kNN tuning curves, family comparison and recommended-model confusion, as individual PNG and PDF files in `evaluation/figures/`.
-- Report inserts: Executive Summary, a one-page Results draft with both tables and a confusion matrix, CNB/evaluation Methodology, error analysis and a contribution draft. Editable Markdown and LaTeX, plus `role4_sections.pdf`.
+- Report inserts: Executive Summary, a one-page Results section with both tables and a confusion matrix, CNB/evaluation Methodology, error analysis and the completed contribution statement. Editable Markdown and LaTeX, plus `role4_sections.pdf`.
 - Verification: protocol and metric tests, synthetic and all-606-row CNB parity, missing/unseen input tests, CSVs without ID/label, empty input, and restricted-dependency inference. See `verification.md` for final results.
 
 ## Results to discuss with the team
@@ -28,16 +28,15 @@ The earlier Role 4 reference forest has been superseded by Brandon's actual impl
 
 Reconciliation evidence: `evaluation/results/forest_reconciliation.json`, `forest_reproduction.csv` and the complete 60-fit rerun under `evaluation/forest-rerun/`.
 
-## What the team still needs to do
+## Current integration status
 
-1. Confirm the final freeze of the feature/preprocessing specification. Brandon's forest is selected for prediction integration, as requested in his handoff.
-2. Role 2 must integrate Brandon's exported forest into the actual submission `pred.py`. His exporter and NumPy inference are now present under `forest/`, with `tools/check_pred.py` for verification. The CNB export remains an alternative. A final root `pred.py` is still not present.
-3. Reuse the exact tested preprocessing. If Role 2 changes features, parsing, IDF, scaling or column order, regenerate all affected CV comparisons and artifacts before reusing these numbers. The current shared preprocessor is explicitly provisional.
-4. After freeze, use the reserved validation/internal-test splits under the agreed plan. They remain unevaluated here. Record the sequence and do not tune on the internal test. If refitting on all respondents for deployment, do not call that model's internal-test performance an independent evaluation.
-5. Integrate the other authors' Data Exploration, Methodology and Contributions. Add the group number, personalize learning reflections and references. Correct current assignments are Role 1 Brandon Kochnari, Role 2 Khizar Maraj, Role 3 Sushaan Vipul Patel, and Role 4 Muhammad Bassam Sayed. This supersedes the earlier historical mapping, which had Brandon and Sushaan reversed. Brandon's contribution draft is in `report/role1/contributions.tex`.
-6. Update the final report to name exactly the model in the submitted prediction script. The current two-page PDF contains Role 4 sections only, not the full `report.pdf`.
+- Khizar's root `pred.py` is integrated with Brandon's selected forest. It accepts the official feature headers with ID and label independently optional.
+- Preprocessing is fixed to the stored feature layout. All ten fold preprocessing parameter sets and the full-training forest preprocessor were checked against the saved results after integration. Changes to parsing, IDF, scaling or column order would require regenerating affected comparisons and artifacts.
+- The complete report includes all four contribution statements, group 65395, references, Data Exploration, Methodology, Results and the Executive Summary. Correct roles are Brandon Kochnari 1, Khizar Maraj 2, Sushaan Vipul Patel 3 and Muhammad Bassam Sayed 4.
+- The exported forest uses the 202 training respondents. Reserved validation and internal-test splits remain unevaluated; no claim of independent test performance is made. The reported 92.1% is a grouped-CV projection.
+- The final report and development archive are separate from the restricted prediction package. The full report is `report/final/report.pdf` in the assembly branch, not the two-page supplementary `role4_sections.pdf`.
 
-## Files for Role 2
+## Retained Complement NB alternative
 
 - `complement_nb/artifacts/cnb_params.npz`: feature-score matrix, class strings and single-class prior fallback, no pickle.
 - `complement_nb/artifacts/preprocessor.json`: fixed CNB bigram feature order and fitted preprocessing.

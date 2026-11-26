@@ -46,12 +46,12 @@ python tests/test_pred.py
 python -m pytest tests/ -q
 
 # optional course checker (needs training CSV for parity):
-python tools/check_pred.py .
+python tools/check_pred.py /path/to/prediction-files
 ```
 
 ## Role four evaluation and report inserts
 
-Muhammad's CNB, baselines, common experiment log and report inserts are documented in [the Role 4 handoff](report/role4/HANDOFF.md). Its pending prediction-integration note predates Khizar's integrated `pred.py`. Reserved validation and internal-test sets remain unused.
+Muhammad's CNB, baselines, common experiment log and report inserts are documented in [the Role 4 handoff](report/role4/HANDOFF.md). Khizar's `pred.py` is integrated. Reserved validation and internal-test sets remain unused.
 
 Current roles: Brandon 1, Khizar 2, Sushaan 3, Muhammad 4.
 

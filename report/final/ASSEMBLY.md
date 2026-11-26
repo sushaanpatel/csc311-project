@@ -7,11 +7,11 @@ The combined report is `report.pdf` in this folder. Its editable entry point is 
 ## Source contributions
 
 - Sushaan's softmax work, merged into main at `596e735`.
-- Muhammad's CNB, common evaluation, baselines and report inserts at `0b29206`.
-- Brandon's forest and report branch at `d61d043`, including his note acknowledging the shared rerun score. The initial assembly used `7cf711c`.
+- Muhammad's CNB, common evaluation, baselines and report inserts on the rewritten Role 4 history at `c91e60f`.
+- Brandon's Role 1 sections checked against `random-forest` at `4bc6302`. The completed contribution statements and report-wide clarity fixes are retained in the assembly.
 - Khizar's reviewed preprocessing and prediction integration at `dca9831`.
 
-The `final-report-assembly` branch integrates these contributions without changing main or the source branches. Merge resolutions retain Khizar's corrected package import checker, combine ignore rules, and preserve both handoffs in the README.
+The `final-report-assembly` branch integrates these contributions. Main has not been merged or submitted; model artifacts and experiment outputs are unchanged. Merge resolutions retain Khizar's corrected package import checker, combine ignore rules, and preserve both handoffs in the README.
 
 ## Report evidence
 
@@ -33,7 +33,7 @@ The builder checks selected configurations, grid completeness, class supports, c
 
 ## Contribution statements
 
-All four contribution and learning statements are included. Brandon's, Khizar's and Sushaan's statements use their supplied drafts, edited for clarity and consistency. Muhammad authorized his reflection based on our exam-study work. Sushaan's takeaway distinguishes reduced dependence on one split from the optimism that remains when the same folds select hyperparameters. Each bullet has at most three sentences.
+All four contribution and learning statements are included, with wording supplied or approved by the named contributors and edited for clarity and consistency. Sushaan's takeaway distinguishes reduced dependence on one split from the optimism that remains when the same folds select hyperparameters. Each bullet has at most three sentences.
 
 ## Submission boundaries
 
@@ -50,4 +50,4 @@ forest/artifacts/forest_params_preprocessor.json
 
 The development archive is not the restricted prediction submission. It includes training and analysis code that imports scikit-learn and Matplotlib. Do not upload the entire development repository as the prediction package. Raw survey data are excluded from the archives.
 
-The report and archives were prepared locally. This assembly does not submit anything to MarkUs, merge the GitHub PR, or push the assembly branch.
+The assembled work is on `final-report-assembly`. Publication of this branch does not submit anything to MarkUs or merge the project into main.

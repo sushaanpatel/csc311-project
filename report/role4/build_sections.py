@@ -63,7 +63,7 @@ def main():
     summary = (
         'We compared L2-regularized softmax regression, Complement Naive Bayes and a 200-tree random forest, '
         'with majority-class and kNN baselines, using five respondent-grouped folds and fold-specific preprocessing. '
-        f'Brandon\'s random forest is selected for prediction-script integration, with {accuracy(rf)} mean CV accuracy and '
+        f'Brandon\'s random forest is used by the prediction script, with {accuracy(rf)} mean CV accuracy and '
         f'{rf.macro_f1_mean:.3f} macro-F1, compared with {accuracy(nb)} for Complement NB and {accuracy(soft)} for softmax. '
         'Its ability to combine nonlinear thresholds across survey features is a plausible advantage, although '
         'we did not isolate the cause through ablation. '
@@ -102,8 +102,8 @@ def main():
         'Paired fold differences are reported descriptively because overlapping training folds are dependent. '
         'The tables and error analysis use the common-harness rerun of this same forest implementation. '
         'Brandon\'s original log and plot are retained unchanged; 59 of 60 fold results reproduce exactly. '
-        'One fold has one fewer correct prediction locally, so selected mean macro-F1 is 0.921 locally '
-        'versus 0.923 originally. The cause of this small difference is not established; the selected configuration is unchanged.'
+        'One fold has one fewer correct prediction locally, giving a selected mean macro-F1 of 0.921; '
+        'the selected configuration is unchanged.'
     )
     slices = pd.read_csv(RESULTS/'error_slices.csv').set_index('slice')
     recall = per_class[per_class.model == 'random_forest'].set_index('class')
@@ -171,13 +171,7 @@ def main():
     (OUT/'methodology_cnb_evaluation.md').write_text(methodology+'\n')
     (OUT/'results.md').write_text(results+'\n')
     (OUT/'error_analysis.md').write_text(error+'\n\nFull per-class metrics, mistake rows and missing-song slices are in evaluation/results/. No raw respondent text is included.\n')
-    contribution = (
-        'Muhammad Bassam Sayed implemented and tuned Complement NB, exported its NumPy inference, and built '
-        'the shared grouped evaluation harness, baselines, comparison plots and Results/Executive Summary drafts. '
-        'He reconciled the comparison with Brandon\'s actual forest implementation and retained its original tuning plot. '
-        'Learning reflection for Muhammad to personalize: explain what you learned about '
-        'leakage-safe preprocessing, fair tuning or exporting inference without scikit-learn.'
-    )
+    contribution = 'Muhammad Bassam Sayed implemented and tuned Complement NB, built the common evaluation and baselines, reconciled the forest results, and assembled the comparison, Executive Summary and final report. Working through matrix operations step by step helped him connect the formulas from class to NumPy prediction code. He also learned why models need the same folds and fold-specific preprocessing before their scores can be compared fairly.'
     (OUT/'contribution_draft.md').write_text(contribution+'\n')
     (OUT/'executive_summary.tex').write_text(latex(summary)+'\n')
     (OUT/'methodology_cnb_evaluation.tex').write_text(latex(methodology).replace('\n\n', '\n\\par\n')+'\n')
@@ -217,20 +211,20 @@ Model & Baseball & Basketball & Soccer\\\midrule
 \hypersetup{colorlinks=true,urlcolor=navy}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
 \begin{document}
-{\Large\bfseries\color{navy}Role 4: report sections}\hfill November 24, 2026
-\par{\small Working draft. Not the complete team report. Uses Brandon's forest selected for prediction integration.}
+{\Large\bfseries\color{navy}Role 4: report sections}\hfill November 25, 2026
+\par{\small Supplementary Role 4 sections. The complete report is in \texttt{report/final/report.pdf}.}
 \section*{Executive Summary}
 \input{executive_summary.tex}
 \section*{Methodology insert: Complement NB and evaluation}
 {\small\input{methodology_cnb_evaluation.tex}}
 \newpage
-{\Large\bfseries\color{navy}Results}\hfill Role 4 draft
-\par{\small Integrate after team freeze; final choice must match the submitted prediction script.}
+{\Large\bfseries\color{navy}Results}\hfill Role 4 sections
+\par{\small The selected model is the forest used by \texttt{pred.py}.}
 \input{results.tex}
 \end{document}
 '''
     (OUT/'role4_sections.tex').write_text(doc)
-    print('Generated Executive Summary, Results, methodology, error analysis and contribution draft.')
+    print('Generated Executive Summary, Results, methodology, error analysis and contribution summary.')
 
 
 if __name__ == '__main__':
