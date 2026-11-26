@@ -36,4 +36,4 @@ The original forest plot stays labelled as original-run evidence. Its selected 0
 
 ## Remaining author input
 
-Sushaan's and Khizar's own learning takeaways have not been supplied. Their current sentences describe lessons supported by their work and do not claim a personal experience. Muhammad is obtaining their wording. This is the only outstanding contribution-text input; Brandon's supplied takeaway and Muhammad's authorized draft are included. See `ASSEMBLY.md` for rebuild and submission details.
+Sushaan's own learning takeaway has not been supplied. His current sentence describes a lesson supported by his work and does not claim a personal experience. Muhammad is obtaining his wording. This is the only outstanding contribution-text input; Brandon's and Khizar's supplied takeaways and Muhammad's authorized draft are included. See `ASSEMBLY.md` for rebuild and submission details.

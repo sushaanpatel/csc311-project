@@ -31,9 +31,9 @@ tectonic -X compile report.tex --keep-intermediates --keep-logs
 
 The builder checks selected configurations, grid completeness, class supports, convergence, confusion counts and the estimate against the saved evidence. It does not load survey responses or train models. Build dependencies are pandas, NumPy, Matplotlib and Tectonic. The supplied source archive preserves relative paths to the two exploration figures and original forest image.
 
-## Contribution sentences awaiting teammates
+## Contribution sentence awaiting Sushaan
 
-Brandon's learning statement comes from his supplied draft. Muhammad authorized the statement based on our exam-study work. The short learning sentences for Sushaan and Khizar are factual summaries inferred from their recorded work, not quotations or claims that they personally supplied those reflections. Muhammad is obtaining their own wording. Replace those sentences when received, keeping each bullet at no more than three sentences, and rebuild before submission.
+Brandon's learning statement comes from his supplied draft. Muhammad authorized the statement based on our exam-study work. Khizar's contribution and learning statement now use his supplied wording, edited for clarity. Sushaan's short learning sentence remains a factual summary inferred from his recorded work, not a quotation or a claim that he supplied the reflection. Muhammad is obtaining his wording. Replace that sentence when received, keeping each bullet at no more than three sentences, and rebuild before submission.
 
 ## Submission boundaries
 
