@@ -22,7 +22,7 @@ Initial experiments were verified on November 24, 2026. The integrated checks be
 
 ## Two-axis code review
 
-The code-review skill's Standards and Spec reviews used fresh read-only subagents and included uncommitted changes since starting commit 596e735.
+Separate reviews checked code standards and project requirements against starting commit `596e735`, including uncommitted changes.
 
 - Standards found a custom-CSV summary join risk. It was fixed with recorded paths, explicit relocation support and hash validation; the focused recheck passed. A repeated five-family dispatch was noted as optional cleanup and retained because the current implementation is small and readable.
 - Spec found missing per-class metrics in the report. The Results table now includes all 45 precision/recall/F1 values for the five selected models; the reviewer reconciled every displayed value with the CSV and passed the focused recheck.
