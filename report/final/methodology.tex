@@ -50,7 +50,7 @@ kNN baseline & $k\in\{1,3,5,7,11,15,21,31\}$ & 16 & $k=11$; uni \\
 
 \begin{figure}[h]
 \centering\includegraphics[width=.74\linewidth]{../../forest/figures/forest_depth_curve.png}
-\caption{Brandon's original forest search. Solid curves show validation macro-F1; dashed curves show training accuracy. Its selected mean macro-F1 is 0.923. The common rerun used in the Results tables gives 0.921 and selects the same configuration. Error bars describe variation across folds.}
+\caption{Forest tuning curves by maximum depth, minimum leaf size and text setting. Solid curves show validation macro-F1; dashed curves show training accuracy. Error bars show one standard deviation across five grouped folds. The curves are from the original forest search; tables use the shared evaluation run.}
 \label{fig:forest-tuning}
 \end{figure}
 
