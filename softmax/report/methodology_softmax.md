@@ -22,4 +22,4 @@ The final preprocessed input has 706 features (fit on all 202 training responden
 
 > **NOTE (do not remove before submission):** all three model families must be tuned with the same protocol before they are compared. The softmax numbers above are CV scores on training respondents only and must not be compared with another family's score until it has had an equal tuning budget. TODO: add the cross-family comparison once the other families are tuned.
 
-TODO: justification for the preprocessor choices belongs to the shared preprocessing section.
+Shared preprocessing and the grouped validation protocol are documented in `report/methodology_preprocessing.md`.

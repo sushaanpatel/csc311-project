@@ -9,3 +9,13 @@ data/
 report/role4/*.aux
 report/role4/*.log
 report/role4/*.out
+*.py[cod]
+.DS_Store
+de_out/
+*.npz.backup
+report/final/*.aux
+report/final/*.log
+report/final/*.out
+report/final/*.bbl
+report/final/*.blg
+report/final/rendered/

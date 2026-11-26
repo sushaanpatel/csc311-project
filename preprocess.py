@@ -1,12 +1,18 @@
-"""PROVISIONAL shared preprocessor (Role 2 may replace it; keep the Preprocessor API identical).
+"""Shared survey preprocessor for CSC311 (Role 2).
 
-numpy + pandas + stdlib only, so pred.py can import it. The cleaning helpers below
-(normalise_text ... parse_price) are copied verbatim from de_analysis.py, because importing
-that module would pull in matplotlib, which pred.py may not use.
+numpy + pandas + stdlib only, so pred.py can import it. Cleaning helpers
+(normalise_text ... parse_price) match de_analysis.py without importing that
+module (which would pull in matplotlib).
 
-Column layout: 5 numeric (ease, strategy, injury, individual, pay) | multi-hot options |
-per-field TF-IDF words (food, colour, song, feel) | 5 missing flags (food, colour, song, feel, pay).
-`id` and `label` are never features.
+API: fit(df), transform(df) -> ndarray, save(path), load(path).
+Fit statistics on fold-train / train rows only; transform applies them unchanged.
+
+Column layout (fixed order; do not reorder without re-exporting model weights):
+  5 numeric  : ease, strategy, injury, individual, pay_log  (median-imputed, min-max)
+  multi-hot  : where, seasons, music options learned at fit
+  TF-IDF     : food, colour, song, feel  (per-field L2-normalised; unigram or +bigram)
+  5 flags    : missing food, colour, song, feel, pay
+`id` and `label` are never features. Unseen options/words map to 0.
 """
 import json
 import re
@@ -22,11 +28,30 @@ MIN_DOC_FREQ = 2
 MAX_VOCAB_PER_FIELD = 500
 COLUMN_NAMES = ["id", "ease", "strategy", "injury", "individual", "where", "seasons",
                 "music", "food", "colour", "song", "feel", "pay", "label"]
+# Official training CSV headers (same order as COLUMN_NAMES). Used to rename by name
+# so id/label can be dropped independently without shifting features.
+TRAINING_HEADERS = [
+    "id",
+    "How easy do you think it would be for someone with no prior experience to start playing this sport recreationally? Rate it on a scale from 0 to 10, where 0 means extremely difficult and 10 means extremely easy.",
+    "Success in this sport depends heavily on strategy and planning.",
+    "Players must be comfortable with a high risk of injury.",
+    "Individual brilliance can outweigh teamwork in this sport.",
+    "Where might you play this sport?",
+    "During which seasons would you be most likely to play this sport recreationally in Toronto?",
+    "What types of music do you most associate with this sport?",
+    "What foods and drinks do you associate with watching this sport in the place or culture you know best?",
+    "What colour do you associate with this sport?",
+    "Which song do you associate with this sport?",
+    "How do you feel when you watch this sport?",
+    "How much would you be willing to pay for a decent seat at a professional competition of this sport?",
+    "label",
+]
 LIKERT_CODES = {"strongly disagree": 1, "disagree": 2, "neutral": 3, "agree": 4,
                 "strongly agree": 5}
 LIKERT_FIELDS = ["strategy", "injury", "individual"]
 MULTI_SELECT_FIELDS = ["where", "seasons", "music"]
 TEXT_FIELDS = ["food", "colour", "song", "feel"]
+FEATURE_COLUMNS = COLUMN_NAMES[1:13]  # ease … pay (id/label never required)
 
 
 def normalise_text(value):
@@ -47,7 +72,7 @@ MISSING_PATTERNS = {
     "food": re.compile(rf"^(?:{_BLANK_MARKERS}|{_NON_ANSWERS})\.?$"),
     "feel": re.compile(rf"^(?:{_BLANK_MARKERS})\.?$"),
 }
-REDACTED_ONLY = re.compile(r"^\[[^\]]*\]\.?$")  # added: a lone [redaction] is missing in every field
+REDACTED_ONLY = re.compile(r"^\[[^\]]*\]\.?$")  # a lone [redaction] is missing in every field
 
 
 def is_missing_answer(field, text):
@@ -100,11 +125,22 @@ def split_options(cell):
 
 
 def _short_names(df):
-    """Accept short names or the full-question CSV headers (positional: id first, label last)."""
-    if set(COLUMN_NAMES[1:13]) <= set(df.columns):
+    """Map to short feature names. id and label are optional.
+
+    Accepts short aliases (ease…pay) or the official long training headers.
+    Renames by header text, never by column position, so dropping id and/or
+    label cannot shift features.
+    """
+    if set(FEATURE_COLUMNS) <= set(df.columns):
         return df
-    assert df.shape[1] in (13, 14), "expected 13 (no label) or 14 columns"
-    return df.set_axis(COLUMN_NAMES[:df.shape[1]], axis=1)
+    rename = {long: short for long, short in zip(TRAINING_HEADERS, COLUMN_NAMES)
+              if long in df.columns}
+    if rename:
+        df = df.rename(columns=rename)
+    missing = set(FEATURE_COLUMNS) - set(df.columns)
+    if missing:
+        raise ValueError(f"missing required feature columns: {sorted(missing)}")
+    return df
 
 
 def _terms(words, mode):
@@ -119,11 +155,24 @@ def _minmax(x, lo, hi):
     return np.clip((x - lo) / np.where(span > 0, span, 1.0), 0.0, 1.0)
 
 
+def _n_features_from_params(p):
+    n_num = 5  # ease + 3 Likert + pay
+    n_multi = sum(len(p["options"][f]) for f in MULTI_SELECT_FIELDS)
+    n_words = sum(len(p["vocab"][f]) for f in TEXT_FIELDS)
+    n_flags = 5  # food, colour, song, feel, pay
+    return n_num + n_multi + n_words + n_flags
+
+
 class Preprocessor:
     def __init__(self, text_mode="unigram"):
         assert text_mode in ("unigram", "unigram+bigram")
         self.text_mode = text_mode
         self.p = None  # fitted parameters (JSON-serialisable)
+
+    @property
+    def n_features(self):
+        assert self.p is not None, "fit or load first"
+        return _n_features_from_params(self.p)
 
     # -- raw column extraction -------------------------------------------------------------
     def _numeric(self, df):
@@ -151,7 +200,10 @@ class Preprocessor:
         p["num_median"] = np.nanmedian(num, axis=0).tolist()
         filled = np.where(np.isnan(num), np.array(p["num_median"]), num)
         p["num_min"], p["num_max"] = filled.min(axis=0).tolist(), filled.max(axis=0).tolist()
-        p["pay_cap"] = float(np.percentile(pay[~np.isnan(pay)], PRICE_CAP_PERCENTILE))
+        usable = pay[~np.isnan(pay)]
+        if len(usable) == 0:
+            raise ValueError("no parseable pay values in fit data")
+        p["pay_cap"] = float(np.percentile(usable, PRICE_CAP_PERCENTILE))
         logp = np.log1p(np.minimum(pay, p["pay_cap"]))
         p["pay_median"] = float(np.nanmedian(logp))
         logp = np.where(np.isnan(logp), p["pay_median"], logp)
