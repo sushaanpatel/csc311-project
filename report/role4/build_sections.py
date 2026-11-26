@@ -161,10 +161,10 @@ def main():
             class_md += f'| {names[family]} | {c} | {row.precision:.3f} | {row.recall:.3f} | {row.f1:.3f} |\n'
         class_tex_rows.append(short_names[family]+' & '+' & '.join(cells)+r' \\')
     plot_note = (
-        f'Forest tuning plot: Brandon\'s original five-fold run, selected mean macro-F1 '
-        f'{reconciliation["original_selected_mean_macro_f1"]:.3f}. The common-harness rerun used in all tables '
-        f'has mean {rf.macro_f1_mean:.3f}; one fold differs by one correct prediction. '
-        'Both select the same model. Solid curves show validation macro-F1; dashed curves show training accuracy.'
+        'Forest tuning curves by maximum depth, minimum leaf size and text setting. '
+        'Solid curves show validation macro-F1; dashed curves show training accuracy. '
+        'Error bars show one standard deviation across five grouped folds. '
+        'The curves are from the original forest search; tables use the shared evaluation run.'
     )
     results = comparison+'\n\n'+md_table+'\nSD describes fold variation, not confidence intervals.\n\n'+class_md+'\n'+error+'\n\n'+plot_note+'\n\n'+projection
     (OUT/'executive_summary.md').write_text(summary+'\n')

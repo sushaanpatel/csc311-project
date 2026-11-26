@@ -30,6 +30,6 @@ SD describes fold variation, not confidence intervals.
 
 The forest correctly classified 558 of 606 out-of-fold rows. Soccer had the lowest recall, 87.6%, compared with 94.6% for Baseball and 94.1% for Basketball. Of the 25 Soccer errors, 14 were predicted as Baseball and 11 as Basketball. Accuracy was 93.8% on the 499 rows with a song answer and 84.1% on the 107 rows missing one. This post-hoc association is not causal evidence. No settings changed after this analysis.
 
-Forest tuning plot: Brandon's original five-fold run, selected mean macro-F1 0.923. The common-harness rerun used in all tables has mean 0.921; one fold differs by one correct prediction. Both select the same model. Solid curves show validation macro-F1; dashed curves show training accuracy.
+Forest tuning curves by maximum depth, minimum leaf size and text setting. Solid curves show validation macro-F1; dashed curves show training accuracy. Error bars show one standard deviation across five grouped folds. The curves are from the original forest search; tables use the shared evaluation run.
 
 Our single-number projected hidden-test accuracy is 92.1%, the pooled grouped out-of-fold accuracy of Brandon's forest. Mean fold accuracy is 92.09% with SD 2.10 points. Tuning used these folds, so the estimate may be optimistic; staff-authored hidden responses may differ. Reserved validation and internal test remain unevaluated.
