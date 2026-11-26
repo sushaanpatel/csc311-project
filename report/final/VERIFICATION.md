@@ -37,3 +37,9 @@ The original forest plot stays labelled as original-run evidence. Its selected 0
 ## Contribution statements
 
 All four contribution and learning statements are included. Brandon, Khizar and Sushaan supplied their drafts, which were edited for clarity; Muhammad authorized his reflection. Sushaan's draft was corrected to avoid implying that cross-validation is mandatory for tuning or that tuning on CV folds eliminates selection optimism. The final PDF was rebuilt and its contribution page checked after these edits. See `ASSEMBLY.md` for rebuild and submission details.
+
+## Brandon's consistency update
+
+Fetched and integrated Brandon's `random-forest` branch through `d61d043` after his message about the rerun. His change adds the shared-harness 0.921 figure next to the original 0.923 in his methodology; it does not replace the original measurements. Model code, stored artifacts, fold scores, summaries and the original tuning image are byte-identical to the previously reviewed files. The final report already explains both runs and uses only the shared rerun for comparison tables, confusion counts and its projection, so no numerical change to the final PDF is required.
+
+Rechecked all final-report evidence hashes, the 59-of-60 fold agreement, the one-correct-prediction difference, the selected forest's mean scores and SDs, and its 558/606 pooled correct predictions directly from saved outputs. All 36 integrated tests passed again. The selected model and 92.1% projection are unchanged. No training or reserved-split evaluation was performed for this check.

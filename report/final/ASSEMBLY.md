@@ -8,7 +8,7 @@ The combined report is `report.pdf` in this folder. Its editable entry point is 
 
 - Sushaan's softmax work, merged into main at `596e735`.
 - Muhammad's CNB, common evaluation, baselines and report inserts at `0b29206`.
-- Brandon's latest forest and report branch at `7cf711c`.
+- Brandon's forest and report branch at `d61d043`, including his note acknowledging the shared rerun score. The initial assembly used `7cf711c`.
 - Khizar's reviewed preprocessing and prediction integration at `dca9831`.
 
 The `final-report-assembly` branch integrates these contributions without changing main or the source branches. Merge resolutions retain Khizar's corrected package import checker, combine ignore rules, and preserve both handoffs in the README.
