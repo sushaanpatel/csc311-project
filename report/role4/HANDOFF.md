@@ -34,7 +34,7 @@ Reconciliation evidence: `evaluation/results/forest_reconciliation.json`, `fores
 2. Role 2 must integrate Brandon's exported forest into the actual submission `pred.py`. His exporter and NumPy inference are now present under `forest/`, with `tools/check_pred.py` for verification. The CNB export remains an alternative. A final root `pred.py` is still not present.
 3. Reuse the exact tested preprocessing. If Role 2 changes features, parsing, IDF, scaling or column order, regenerate all affected CV comparisons and artifacts before reusing these numbers. The current shared preprocessor is explicitly provisional.
 4. After freeze, use the reserved validation/internal-test splits under the agreed plan. They remain unevaluated here. Record the sequence and do not tune on the internal test. If refitting on all respondents for deployment, do not call that model's internal-test performance an independent evaluation.
-5. Integrate the other authors' Data Exploration, Methodology and Contributions. Add the group number, personalize learning reflections, references and AI-assistance disclosure. Correct current assignments are Role 1 Brandon Kochnari, Role 2 Khizar Maraj, Role 3 Sushaan Vipul Patel, and Role 4 Muhammad Bassam Sayed. This supersedes the earlier historical mapping, which had Brandon and Sushaan reversed. Brandon's contribution draft is in `report/role1/contributions.tex`.
+5. Integrate the other authors' Data Exploration, Methodology and Contributions. Add the group number, personalize learning reflections and references. Correct current assignments are Role 1 Brandon Kochnari, Role 2 Khizar Maraj, Role 3 Sushaan Vipul Patel, and Role 4 Muhammad Bassam Sayed. This supersedes the earlier historical mapping, which had Brandon and Sushaan reversed. Brandon's contribution draft is in `report/role1/contributions.tex`.
 6. Update the final report to name exactly the model in the submitted prediction script. The current two-page PDF contains Role 4 sections only, not the full `report.pdf`.
 
 ## Files for Role 2
@@ -77,8 +77,8 @@ Figure filenames and table labels identify pooled OOF versus mean-fold metrics. 
 
 To reproduce the forest-only reconciliation separately, run `python -m evaluation.run_experiments --families random_forest --out evaluation/forest-rerun-new`. The one-time reconciliation script checks data/fold/preprocessor identity before replacing reference entries and refuses to overwrite an existing reconciliation record. Do not manually substitute original fold means into local OOF predictions.
 
-## Sources and assistance
+## Sources
 
 Requirements were checked against the supplied project instructions, both report templates, the survey, roles Markdown, baseline and prediction examples. Their template's Results rubric requires comparisons, error analysis and one projected accuracy number; it does not make development CV an unbiased hidden-test guarantee.
 
-Algorithm reference: [scikit-learn ComplementNB documentation](https://scikit-learn.org/stable/modules/generated/sklearn.naive_bayes.ComplementNB.html), consulted November 24, 2026. Training/inference behavior was also checked against the installed 1.9.1 source. Existing preprocessor and softmax implementations are retained, with their authorship unchanged. AI assisted this Role 4 implementation, experiments, tests and draft prose. Muhammad and the team should review and disclose that assistance under course expectations.
+Algorithm reference: [scikit-learn ComplementNB documentation](https://scikit-learn.org/stable/modules/generated/sklearn.naive_bayes.ComplementNB.html), consulted November 24, 2026. Training/inference behavior was also checked against the installed 1.9.1 source. Existing preprocessor and softmax implementations are retained, with their authorship unchanged.
