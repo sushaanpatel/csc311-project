@@ -102,8 +102,8 @@ def main():
         'Paired fold differences are reported descriptively because overlapping training folds are dependent. '
         'The tables and error analysis use the common-harness rerun of this same forest implementation. '
         'Brandon\'s original log and plot are retained unchanged; 59 of 60 fold results reproduce exactly. '
-        'One fold has one fewer correct prediction locally, so selected mean macro-F1 is 0.921 locally '
-        'versus 0.923 originally. The cause of this small difference is not established; the selected configuration is unchanged.'
+        'One fold has one fewer correct prediction locally, giving a selected mean macro-F1 of 0.921; '
+        'the selected configuration is unchanged.'
     )
     slices = pd.read_csv(RESULTS/'error_slices.csv').set_index('slice')
     recall = per_class[per_class.model == 'random_forest'].set_index('class')
