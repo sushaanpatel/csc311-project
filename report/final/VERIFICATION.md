@@ -34,6 +34,6 @@ Its findings and resulting edits were:
 
 The original forest plot stays labelled as original-run evidence. Its selected 0.923 macro-F1 and the common rerun's 0.921 are not presented as the same run. All numerical Results tables and the projection use the common rerun.
 
-## Remaining author input
+## Contribution statements
 
-Sushaan's own learning takeaway has not been supplied. His current sentence describes a lesson supported by his work and does not claim a personal experience. Muhammad is obtaining his wording. This is the only outstanding contribution-text input; Brandon's and Khizar's supplied takeaways and Muhammad's authorized draft are included. See `ASSEMBLY.md` for rebuild and submission details.
+All four contribution and learning statements are included. Brandon, Khizar and Sushaan supplied their drafts, which were edited for clarity; Muhammad authorized his reflection. Sushaan's draft was corrected to avoid implying that cross-validation is mandatory for tuning or that tuning on CV folds eliminates selection optimism. The final PDF was rebuilt and its contribution page checked after these edits. See `ASSEMBLY.md` for rebuild and submission details.
