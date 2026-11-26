@@ -47,19 +47,49 @@ def report(ok, name, detail=""):
     print(f"[{'PASS' if ok else 'FAIL'}] {name}" + (f": {detail}" if detail else ""))
 
 
+def _local_module_names(sub_dir):
+    """Root .py stems plus package dirs that contain .py files (e.g. forest/)."""
+    local = set()
+    for name in os.listdir(sub_dir):
+        path = os.path.join(sub_dir, name)
+        if name.endswith(".py") and os.path.isfile(path):
+            local.add(name[:-3])
+        elif os.path.isdir(path) and name != "__pycache__":
+            has_py = any(
+                f.endswith(".py")
+                for root, dirs, files in os.walk(path)
+                for f in files
+                if "__pycache__" not in root
+            )
+            if has_py:
+                local.add(name)
+    return local
+
+
+def _iter_submission_py(sub_dir):
+    """All .py files under the submission dir (skip __pycache__)."""
+    for root, dirs, files in os.walk(sub_dir):
+        dirs[:] = [d for d in dirs if d != "__pycache__"]
+        for f in files:
+            if f.endswith(".py"):
+                yield os.path.join(root, f)
+
+
 def check_imports(sub_dir):
-    local = {f[:-3] for f in os.listdir(sub_dir) if f.endswith(".py")}
+    local = _local_module_names(sub_dir)
+    allowed = sys.stdlib_module_names | ALLOWED_THIRD_PARTY | local
     bad = set()
-    for f in local:
-        tree = ast.parse(open(os.path.join(sub_dir, f + ".py"), encoding="utf-8").read())
+    for path in _iter_submission_py(sub_dir):
+        rel = os.path.relpath(path, sub_dir)
+        tree = ast.parse(open(path, encoding="utf-8").read())
         for node in ast.walk(tree):
             names = ([a.name for a in node.names] if isinstance(node, ast.Import) else
                      [node.module] if isinstance(node, ast.ImportFrom) and node.module and
                      node.level == 0 else [])
             for n in names:
                 top = n.split(".")[0]
-                if top not in sys.stdlib_module_names | ALLOWED_THIRD_PARTY | local:
-                    bad.add(f"{f}.py imports {top}")
+                if top not in allowed:
+                    bad.add(f"{rel} imports {top}")
     report(not bad, "imports (stdlib, numpy, pandas, local only)", "; ".join(sorted(bad)))
 
 
