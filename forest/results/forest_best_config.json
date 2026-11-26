@@ -1,0 +1,13 @@
+{
+ "text_mode": "unigram",
+ "max_depth": null,
+ "min_samples_leaf": 1,
+ "macro_f1_mean": 0.9225801868246439,
+ "macro_f1_std": 0.023957102822575942,
+ "accuracy_mean": 0.9225609756097561,
+ "accuracy_std": 0.024002249299712893,
+ "train_accuracy_mean": 1.0,
+ "total_nodes_mean": 45603.6,
+ "n_features": 613.2,
+ "n_tied_within_0.005": 2
+}

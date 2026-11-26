@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+csc311_project_training_202609.csv
+de_out/
+*.npz.backup
