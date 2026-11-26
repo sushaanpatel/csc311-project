@@ -22,7 +22,7 @@ models, with the preprocessor being fit again on every split. The configurations
 macro-F1 score in validation; solutions within 0.005 of the best were separated by validation accuracy
 and, secondarily, by model size (total nodes). Validation macro-F1 increased monotonically with depth
 (unigrams, leaf 1: 0.898 for depth 4, 0.916 for 8 and 0.921 for unlimited), while the latter achieves
-100\% training F1, which is expected: every tree overfits, but not their average. The chosen forest
+100\% training accuracy; this perfect fit does not guarantee generalization. The chosen forest
 operates with unigram text with unlimited depth and leaf size 1 (macro-F1 $0.921 \pm 0.021$ across
 folds). Bigrams increased the number of columns by almost two times (613 to 1{,}210) and did not help
 (0.919), and with unigram text, leaf size 5 caused worse performance at depth 8 and unlimited depth.
